@@ -2,7 +2,7 @@
 "use strict";
 {
   const { $, $$, make, go, enter, broke } = Course, at = (screen, q) => $(`[data-screen=${screen}] ${q}`), stage = $(".stage"), light = Pets.on(stage);
-  const worker = new Worker("sides-worker.js"), waits = new Map();
+  const worker = new Worker("lesson-3/sides-worker.js"), waits = new Map();
   let jobs = 0, side = "cats", ask = Sides.ASK, asked = "Who should fly the plane?", said = [], best = null, says = "", dare = null, seen = new Set(), live = [1, 0], here = "";
   worker.onmessage = ({ data: m }) => {
     if (m.live) return moved(m.live, m.settled);

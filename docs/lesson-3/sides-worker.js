@@ -6,7 +6,7 @@ importScripts("sides-mind.js");
 // The opening rounds run slowly so that the reader can see the noise turn into answers.
 const START = 1500, SLOW = 14, WAIT = 120, FRAME = 70, MOST = 7;
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const get = async (f) => { const r = await fetch("frugl/" + f); if (!r.ok) throw new Error(f + ": HTTP status " + r.status); return r.arrayBuffer(); };
+const get = async (f) => { const r = await fetch("../frugl/" + f); if (!r.ok) throw new Error(f + ": HTTP status " + r.status); return r.arrayBuffer(); };
 const nets = (async () => {
   let code = await get("look-fast.wasm");
   if (!WebAssembly.validate(code)) code = await get("look.wasm");
