@@ -1,0 +1,17 @@
+name: Something is confusing or boring
+description: The place where you got stuck or wanted to stop
+labels: [feedback]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      placeholder: Lesson 2, the slider
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you think at that moment?
+    validations:
+      required: true
