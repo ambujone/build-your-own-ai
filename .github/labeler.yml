@@ -1,0 +1,62 @@
+# Labels for pull requests by the files they change.
+
+lesson-1:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "docs/lesson-1/**"
+      - "docs/lesson-1.html"
+      - "docs/dino.html"
+
+lesson-2:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "docs/lesson-2/**"
+      - "docs/lesson-2.html"
+      - "docs/life.html"
+
+lesson-3:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "docs/lesson-3/**"
+      - "docs/lesson-3.html"
+      - "docs/verdict.html"
+
+game:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "docs/game/**"
+      - "docs/game.html"
+
+certificate:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "docs/certificate/**"
+      - "docs/certificate.html"
+      - "docs/museum.html"
+
+shared:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "docs/shared/**"
+      - "docs/index.html"
+      - "docs/img/**"
+
+frugl:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "docs/frugl/**"
+
+tests:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "tests/**"
+
+ci:
+  - changed-files:
+    - any-glob-to-any-file:
+      - ".github/**"
+
+documentation:
+  - changed-files:
+    - any-glob-to-any-file:
+      - "*.md"
