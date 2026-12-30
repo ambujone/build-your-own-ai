@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'">
-<title>Build your own AI: a hands-on course for engineers</title>
-<meta name="description" content="Train a neural network on a real quantum chip's data in seconds. Then debug one, build a GPT and fine-tune a model on your laptop. Free and open source.">
+<title>Build your own AI: a free hands-on course for people who code</title>
+<meta name="description" content="Train a neural network on a real quantum chip's data in seconds. Then find out why four others fail. A free course for people who code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ambujone.github.io/build-your-own-ai/">
-<meta property="og:title" content="Your first neural network reads a quantum computer">
-<meta property="og:description" content="Train it in your browser in seconds. A free hands-on AI course for engineers.">
+<meta property="og:title" content="Learn to build AI. Start with a quantum computer.">
+<meta property="og:description" content="A free hands-on course for people who code. Train your first network in your browser in seconds.">
 <meta property="og:image" content="https://ambujone.github.io/build-your-own-ai/img/train.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -25,21 +25,73 @@
 <div class="home">
   <canvas id="tower" role="img" aria-label="Lights rise above a quantum chip, one for each sensor that saw a change"></canvas>
   <div>
-    <h1>Your first neural network reads a quantum computer.</h1>
-    <p>These lights are real measurements of Google's quantum chip. Train a network on the chip's data in your browser and beat the standard algorithm. It takes seconds and you install nothing.</p>
-    <a class="go" href="train.html">Train it now</a>
+    <p class="tag">A free hands-on course for people who code</p>
+    <h1>Learn to build AI. Start with a quantum computer.</h1>
+    <p>In lesson 1 you train a neural network on real data from Google's quantum chip and beat the standard algorithm. From there you work your way to an AI of your own that runs on your laptop.</p>
+    <a class="go" id="start" href="train.html">Start lesson 1</a>
+    <p class="small" id="so-far">Runs in your browser. No account, no GPU and nothing to install.</p>
   </div>
 </div>
-<main class="path" id="path">
-  <h2>You can code. Now learn to build AI.</h2>
-  <ol>
-    <li><b>1</b><a href="train.html">Train a network</a><span>Know what loss, gradients and hidden layers do. Prove that a model is good.</span></li>
-    <li><b>2</b><a href="debug.html">Fix four broken ones</a><span>Read the curves and name the cause: learning rate, overfitting or a leaked answer.</span></li>
-    <li class="soon"><b>3</b><strong>Build a GPT</strong><span>Coming next. Tokens, attention and why a language model makes things up.</span></li>
-    <li class="soon"><b>4</b><strong>Run a model fast</strong><span>Sampling, the KV cache, rounded weights and what fits in your memory.</span></li>
-    <li class="soon"><b>5</b><strong>Prompt it and measure it</strong><span>Test prompts like code, with a score on cases that you kept back.</span></li>
-    <li class="soon"><b>6</b><strong>Fine-tune and serve your own</strong><span>Teach an open model your work on your laptop and call it from your app.</span></li>
+<main>
+<section class="path">
+  <h2>You leave lesson 1 with a result to show</h2>
+  <div class="show">
+    <a href="train.html"><img src="img/card.png" width="1200" height="628" alt="A result card: my neural network finds the errors of a real quantum chip, 8.50% wrong on 50,000 sealed runs, the standard algorithm 9.03%"></a>
+    <div>
+      <p><b>Your network, your number.</b> It is measured on 50,000 runs of the chip that your network never saw.</p>
+      <p>Save the card and dare a colleague to beat it. You can explain every number on it, since you trained it yourself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="path">
+  <h2>What you can do after all six lessons</h2>
+  <ul class="can">
+    <li><b>Train</b>Build a network, read its loss and choose its size for a reason.</li>
+    <li><b>Judge</b>Tell a model that works from one that only looks good in a demo.</li>
+    <li><b>Debug</b>See in the curves why a training fails and fix the right thing.</li>
+    <li><b>Run</b>Work out which open model fits in your memory and make it answer fast.</li>
+    <li><b>Prompt</b>Test prompts like code and keep the one that scores best.</li>
+    <li><b>Fine-tune</b>Teach an open model your work and call it from your own app.</li>
+  </ul>
+</section>
+
+<section class="path" id="path">
+  <h2>The course</h2>
+  <p class="small">Lessons 1 and 2 are open. The others are being built.</p>
+  <ol class="lessons">
+    <li id="one"><div><p class="tag">Lesson 1</p><h3><a href="train.html">Train a network that reads a quantum chip</a></h3>
+      <p>Guess first. Then let four networks try, from 50 to 11,586 weights. Open a sealed test to see if yours beats the standard algorithm.</p>
+      <p class="learn">Loss, gradients, hidden layers, baselines, held-out tests</p></div>
+      <p class="number"><b>8.6%</b> wrong. The standard algorithm has 9.03%.</p></li>
+    <li id="two"><div><p class="tag">Lesson 2</p><h3><a href="debug.html">Find out why four trainings went wrong</a></h3>
+      <p>Run each one, read the curves, name the cause and fix it. They fail for real in your browser.</p>
+      <p class="learn">Learning rate, overfitting, leaked answers</p></div>
+      <p class="number"><b>100%</b> right in the lab and 27% wrong on the real chip. You find out why.</p></li>
+    <li class="soon"><div><p class="tag">Lesson 3, coming next</p><h3>Build a GPT</h3>
+      <p>The same training loop learns to write. Look inside while it picks the next piece of text.</p>
+      <p class="learn">Tokens, attention, why language models make things up</p></div></li>
+    <li class="soon"><div><p class="tag">Lesson 4, coming</p><h3>Run a model fast</h3>
+      <p>Take an open model, make it fit on your computer and see where the time of each word goes.</p>
+      <p class="learn">Sampling, KV cache, rounded weights, memory</p></div></li>
+    <li class="soon"><div><p class="tag">Lesson 5, coming</p><h3>Prompt it and measure it</h3>
+      <p>Write prompts, score them on cases that you kept back and find out when a prompt is not enough.</p>
+      <p class="learn">Examples in the prompt, fixed output, prompt tests</p></div></li>
+    <li class="soon"><div><p class="tag">Lesson 6, coming</p><h3>Fine-tune and serve your own</h3>
+      <p>Teach a small open model to sort requests on your laptop. Then your app calls it like any AI API and no bill comes.</p>
+      <p class="learn">LoRA, before and after, serving</p></div>
+      <p class="number"><b>0 to 275</b> of 300 new requests right after a minute of training in our run on a MacBook Air.</p></li>
   </ol>
+</section>
+
+<section class="path">
+  <h2>Is it for you?</h2>
+  <div class="fit">
+    <div><h3>Yes, if you</h3><ul><li>write code in any language</li><li>use AI and want to know how it works</li><li>want to build with it and not only call an API</li></ul></div>
+    <div><h3>You do not need</h3><ul><li>a course in machine learning</li><li>more math than multiplying and adding</li><li>a graphics card or a cloud account</li></ul></div>
+  </div>
+  <a class="go" id="again" href="train.html">Start lesson 1</a>
+</section>
 </main>
 <section class="path">
   <h2>Five minutes and no code?</h2>
@@ -51,5 +103,6 @@
   <p class="small">Measurements: Google Quantum AI, <a href="https://doi.org/10.5281/zenodo.6804040">Data for “Suppressing quantum errors by scaling a surface code logical qubit”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This is not a Google project.</p>
 </footer>
 <script src="train/tower.js"></script>
+<script src="train/home.js"></script>
 </body>
 </html>

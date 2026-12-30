@@ -84,6 +84,7 @@ $("open").addEventListener("click", async () => {
   const rows = [["Always “still right”", r.never], ...KNOWN.map((n, i) => [n, r.known[i]]), ["Your network", r.yours]].sort((a, b) => b[1] - a[1]);
   $("ladder").replaceChildren(...rows.map(([name, n]) => { const s = make("s"); s.style.setProperty("--p", 100 * n / r.never + "%"); return make("div", { className: name === "Your network" ? "you" : "" }, make("span", { textContent: name }), s, make("span", { textContent: percent(n / r.of, 2) })); }));
   $("verdict").textContent = gain > 0 ? `You beat matching. Your network makes ${many(gain)} fewer mistakes in ${many(r.of)} runs of a real quantum chip.` : `Not yet. Matching makes ${many(-gain)} fewer mistakes in ${many(r.of)} runs. Go back and train a larger network.`;
+  if (gain > 0) keep("train", percent(yours, 2));
   $("result").hidden = false; $("verdict").focus();
   $("card").hidden = $("copy").hidden = gain <= 0; $("copied").textContent = "";
   if (++opened > 1) $("copied").textContent = `You opened the sealed test ${opened} times now. Each time you choose by it, it proves a little less.`;

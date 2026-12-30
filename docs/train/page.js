@@ -3,6 +3,9 @@
 const $ = (id) => document.getElementById(id), make = (tag, more = {}, ...inside) => { const x = Object.assign(document.createElement(tag), more); x.append(...inside); return x; };
 const percent = (x, digits = 1) => (100 * x).toFixed(digits) + "%", many = (n) => n.toLocaleString("en-US");
 
+// What the reader reached, for the first page. It stays in this browser.
+const keep = (key, value) => { try { localStorage.setItem("course." + key, value); } catch { /* private window */ } };
+
 // --- The worker ---
 const worker = new Worker("train/worker.js"), jobs = new Map();
 let last = 0;
