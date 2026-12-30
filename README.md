@@ -38,4 +38,12 @@ python3 -m http.server
 
 Then open http://127.0.0.1:8000/.
 
-The real dinosaur names come from the [Paleobiology Database](https://paleobiodb.org/). The code has the [MIT license](LICENSE).
+## Join in
+
+Tell what confused you, try it on your phone or bring an idea for the next lesson. [CONTRIBUTING.md](CONTRIBUTING.md) shows where things live and how to run the tests. Show your dinosaur in [Discussions](https://github.com/ambujone/build-your-own-ai/discussions).
+
+[![test](https://github.com/ambujone/build-your-own-ai/actions/workflows/test.yml/badge.svg)](https://github.com/ambujone/build-your-own-ai/actions/workflows/test.yml)
+
+---
+
+Made by Ambuj A. Licensed under the [MIT license](LICENSE). The real dinosaur names come from the [Paleobiology Database](https://paleobiodb.org/), see [NOTICE.md](NOTICE.md).
