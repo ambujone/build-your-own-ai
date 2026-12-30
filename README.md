@@ -1,15 +1,16 @@
 <p align="center">
-  <a href="https://ambujone.github.io/build-your-own-ai/"><img src="docs/img/chip.webp" width="100%" alt="Your first neural network reads a quantum computer. Lights rise above Google's quantum chip, one for each sensor that saw a change. Built with frugl"></a>
+  <a href="https://ambujone.github.io/build-your-own-ai/"><img src="docs/img/chip.webp" width="100%" alt="Learn to build AI. Start with a quantum computer. Lights rise above Google's quantum chip, one for each sensor that saw a change. Built with frugl"></a>
 </p>
 
 <h1 align="center">Build your own AI</h1>
 
 <p align="center">
-  Train it in your browser in seconds on real data from Google's quantum chip.<br>
-  <b>Then prove that it beats the standard algorithm on 50,000 runs that it never saw.</b>
+  <b>A free hands-on course for people who code.</b><br>
+  In lesson 1 you train a neural network in your browser on real data from Google's quantum chip.<br>
+  Then you prove that it beats the standard algorithm on 50,000 runs that it never saw.
 </p>
 
-<h3 align="center"><a href="https://ambujone.github.io/build-your-own-ai/train.html">Train it now</a></h3>
+<h3 align="center"><a href="https://ambujone.github.io/build-your-own-ai/train.html">Start lesson 1</a></h3>
 
 <p align="center">Free. No account and nothing to install.</p>
 
