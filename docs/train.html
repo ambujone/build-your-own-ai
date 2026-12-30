@@ -20,100 +20,102 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="train/train.css">
 </head>
-<body>
-<nav><a href="./">Build your own AI</a><span>Lesson 1 of 6: training</span></nav>
-<main>
+<body class="lesson">
+<nav><a href="./">Build your own AI</a><ol id="way" aria-label="The screens of this lesson"></ol><span>Lesson 1 of 6</span></nav>
+<main class="chip">
 <div class="sky"><canvas id="chip" role="img" aria-label="A quantum chip seen from the side. Each light is a sensor that saw a change."></canvas><p id="caption" class="small"></p></div>
-<div class="text">
+<div class="text" id="text">
 
-<section id="guess">
+<section id="guess" data-chip data-name="Guess" data-hint="Guess three times" data-on="Find the number to beat">
   <h1>Beat the algorithm that reads a quantum computer.</h1>
-  <p>These are real measurements of Google's quantum chip. It stored one bit. Noise hit the chip and each light is a sensor that saw something change.</p>
-  <p><b>Did the noise flip the bit?</b></p>
-  <div class="row"><button id="no" disabled>Still right</button><button id="yes" disabled>Flipped</button></div>
+  <p>Google's quantum chip stored one bit. Noise hit it. Each light is a sensor that saw something change. <b>Did the noise flip the bit?</b></p>
+  <div class="row wide"><button id="no" disabled>Still right</button><button id="yes" disabled>Flipped</button></div>
   <p id="told" class="told" aria-live="polite">Loading the measurements</p>
 </section>
 
-<section id="baseline">
-  <h2>First find the number to beat</h2>
-  <p>Say “still right” every time and you are right <b data-fill="lazy">79%</b> of the time without looking. So a model with that accuracy may have learned nothing.</p>
-  <p>The second number is the one that counts. <b>Matching</b> is the standard algorithm for this job. It pairs up the lights along the shortest paths. It is wrong in <b data-fill="matching">9%</b> of the runs.</p>
-  <p class="use">At work: before you train anything write down what a constant answer gets and what the current solution gets.</p>
+<section id="constant" class="question" data-name="The constant answer" data-hint="Pick an answer" data-on="Go on" hidden>
+  <h2>You never look and always say “still right”. How often are you right?</h2>
+  <button data-why="A coin gets 50%. Most runs keep the bit, so it is more.">50%</button><button data-right data-why="79%, without looking. So a model with 79% accuracy may have learned nothing.">79%</button><button data-why="The noise is stronger than that.">95%</button>
+  <p class="told" aria-live="polite"></p>
 </section>
 
-<section id="train">
-  <h2>Train a network</h2>
-  <p>In go 24 bits, one for each sensor at each look. Out come two scores. Pick a size and train it on 180,000 runs of the chip.</p>
-  <fieldset id="sizes"><legend class="hide">Size of the network</legend>
-    <label><input type="radio" name="size" value="linear" checked><span><b>No hidden layer</b>50 weights</span></label>
-    <label><input type="radio" name="size" value="8"><span><b>8 neurons</b>218 weights</span></label>
-    <label><input type="radio" name="size" value="64"><span><b>64 neurons</b>1,730 weights</span></label>
-    <label><input type="radio" name="size" value="128_64"><span><b>128 and 64 neurons</b>11,586 weights</span></label>
+<section id="matching" class="question" data-name="The number to beat" data-hint="Pick an answer" data-on="Train a network" hidden>
+  <h2>Which number does your network have to beat?</h2>
+  <p><b>Matching</b> is the standard algorithm for this job. It pairs up the lights along the shortest paths.</p>
+  <button data-why="That only shows that it learned something. Nobody replaces a good algorithm for that.">21% wrong, the constant answer</button><button data-right data-why="At work write down both before you train: what a constant answer gets and what you use today.">9% wrong, matching</button>
+  <p class="told" aria-live="polite"></p>
+</section>
+
+<section id="train" data-name="Train" data-hint="Loading" data-on="See how it learned" hidden>
+  <h2>Grow a network until it wins</h2>
+  <p id="intro">24 bits go in, one for each sensor at each look. Two scores come out. It trains on 180,000 runs of the chip, here in your browser.</p>
+  <fieldset id="sizes"><legend class="hide">Neurons in the hidden layers</legend>
+    <label><input type="radio" name="size" value="linear" checked><span><b>None</b>50 weights</span></label>
+    <label><input type="radio" name="size" value="8"><span><b>8</b>218</span></label>
+    <label><input type="radio" name="size" value="64"><span><b>64</b>1,730</span></label>
+    <label><input type="radio" name="size" value="128_64"><span><b>128 + 64</b>11,586</span></label>
   </fieldset>
-  <button id="go" class="go" disabled>Train it here</button>
-  <figure><canvas id="curve" role="img" aria-label="Wrong answers while the network trains"></canvas><figcaption class="small">Wrong answers on 20,000 runs that it does not learn from. Lower is better.</figcaption></figure>
+  <figure><canvas id="curve" role="img" aria-label="Wrong answers while the network trains"></canvas><figcaption class="small">Wrong on 20,000 runs that it does not learn from</figcaption></figure>
   <p id="learned" class="told" aria-live="polite"></p>
 </section>
 
-<section id="step">
-  <h2>What happened in each step</h2>
+<section id="step" data-read data-name="What a step does" data-on="Look inside your network" hidden>
+  <h2>You ran these four steps 6,000 times</h2>
   <ol class="steps">
-    <li><b>Guess.</b> The network reads 256 runs and gives two scores for each. Softmax turns the scores into chances. The raw scores are called <i>logits</i>.</li>
-    <li><b>Measure.</b> The <i>loss</i> is the negative log of the chance that it gave to the truth. Sure and wrong costs a lot.</li>
-    <li><b>Blame.</b> The <i>gradient</i> says for every weight if more of it would raise or lower the loss. The compiler derives it from the forward pass.</li>
-    <li><b>Move.</b> Every weight takes a small step against its gradient. The <i>learning rate</i> sets how small.</li>
+    <li><b>Guess.</b> It gives two scores for each of 256 runs. They are called <i>logits</i>. Softmax turns them into chances.</li>
+    <li><b>Measure.</b> The <i>loss</i> is high when it was sure and wrong.</li>
+    <li><b>Blame.</b> The <i>gradient</i> says for each weight if more of it raises or lowers the loss.</li>
+    <li><b>Move.</b> Each weight takes a small step against its gradient. The <i>learning rate</i> sets how small.</li>
   </ol>
-  <p>You ran that 6,000 times. A large language model trains with the same four steps.</p>
+  <p>A large language model trains with the same four steps.</p>
 </section>
 
-<section id="why">
-  <h2>Why a layer in the middle matters</h2>
-  <p>Press a light on the chip or a bit below. One sensor can turn the answer around and the next one turns it back. No weighted sum of the bits can do that. That is why the network without a hidden layer ends up no better than “still right” every time.</p>
+<section id="why" data-chip data-name="Look inside" data-hint="Press three bits and watch the answer" data-on="Prove that it works" hidden>
+  <h2>One bit can turn the answer around</h2>
+  <p>And the next one turns it back. No weighted sum of the bits can do that, so it takes a layer in the middle.</p>
   <div id="bits" class="bits" role="group" aria-label="The 24 bits that the network reads"></div>
-  <p id="chance" class="told" aria-live="polite">Train a network first. Then its answer changes here with every bit.</p>
-  <p class="use">At work: when a model is stuck at the constant answer ask if its shape can express the rule at all.</p>
+  <p id="chance" class="told" aria-live="polite"></p>
 </section>
 
-<section id="test">
-  <h2>Now prove it</h2>
-  <p>You compared sizes on the same 20,000 runs. Do that often enough and you pick a lucky one. So 50,000 other runs stayed sealed. Open them once, with the network that you want to stand for.</p>
-  <button id="open" class="go" disabled>Open the sealed test</button>
+<section id="test" data-name="The sealed test" data-hint="Train a network first" data-on="Read your program" hidden>
+  <div id="sealed"><h2>Now prove it</h2>
+  <p>You compared networks on the same 20,000 runs. Do that often enough and you pick a lucky one.</p>
+  <p>So 50,000 other runs stayed sealed. Open them once, with the network that you stand for.</p></div>
   <div id="result" hidden>
-    <p id="verdict" class="big" tabindex="-1"></p>
+    <h2 id="verdict"></h2>
     <div id="ladder" class="ladder"></div>
-    <div class="row"><button id="card" class="go">Save your result</button><button id="copy">Copy the challenge</button></div>
+    <div class="row wide" id="share"><button id="card">Save your card</button><button id="copy">Copy the challenge</button></div>
     <p id="copied" class="small" aria-live="polite"></p>
   </div>
 </section>
 
-<section id="read">
-  <h2>Read the program that you trained</h2>
-  <p>This is all of it: the model, the forward pass, the optimizer and the training. It is written in <a href="https://github.com/ambujone/frugl">frugl</a>, an open source language for training models. Its compiler turned this file into the WebAssembly that ran in your tab. The same compiler targets your CPU and GPU.</p>
+<section id="read" class="tall" data-read data-name="The program" data-on="Would you ship it?" hidden>
+  <h2>This is all of it</h2>
+  <p>The model, the optimizer and the training. <a href="https://github.com/ambujone/frugl">frugl</a> compiled this file into what ran in your browser. It also compiles for your CPU and GPU.</p>
   <pre tabindex="0" id="code" aria-label="The frugl program"></pre>
 </section>
 
-<section id="quiz">
-  <h2>Would you ship it?</h2>
-  <div class="question" data-right="1"><p>A colleague shows you a fraud model with 98% accuracy. What do you ask first?</p>
-    <button>Which architecture is it?</button><button>How many payments are fraud?</button><button>How long did it train?</button>
-    <p class="told" data-why="If 2% of the payments are fraud, a model that always says “fine” has 98% too. Ask for the baseline."></p></div>
-  <div class="question" data-right="2"><p>You tried 40 settings and kept the one with the best score on the test set. What does that score tell you?</p>
-    <button>How it will do on new data</button><button>That 40 settings were too few</button><button>Less than it seems, since you chose by it</button>
-    <p class="told" data-why="You picked the luckiest of 40. Choose on validation data and open the test set once."></p></div>
+<section id="fraud" class="question" data-name="Would you ship it?" data-hint="Pick an answer" data-on="One more" hidden>
+  <h2>A colleague shows you a fraud model with 98% accuracy. What do you ask first?</h2>
+  <button data-why="A large model can be useless too.">Which architecture is it?</button><button data-right data-why="If 2% of the payments are fraud, a model that always says “fine” has 98% too. Ask for the baseline.">How many payments are fraud?</button><button data-why="Yours took seconds and it works. Time proves nothing.">How long did it train?</button>
+  <p class="told" aria-live="polite"></p>
 </section>
 
-<section id="next">
+<section id="lucky" class="question" data-name="What does the score say?" data-hint="Pick an answer" data-on="What comes next" hidden>
+  <h2>You tried 40 settings and kept the best one on the test set. What does its score tell you?</h2>
+  <button data-why="It would if you had tried one. You looked 40 times.">How it will do on new data</button><button data-why="Each further try is another chance to be lucky.">That 40 settings were too few</button><button data-right data-why="You picked the luckiest of 40. Choose on validation data and open the test set once.">Less than it seems, since you chose by it</button>
+  <p class="told" aria-live="polite"></p>
+</section>
+
+<section id="next" data-name="Next lesson" data-on="" hidden>
   <h2>Next: four trainings that went wrong</h2>
-  <p>Yours worked the first time. The next ones do not. One of them scores 100% and is the most dangerous of all.</p>
-  <a class="go" href="debug.html">Find out what broke</a>
-</section>
-
-<footer>
+  <p>Yours worked the first time. These do not. One of them scores 100% and is the most dangerous of all.</p>
   <p class="small">The measurements and the answers of the known decoders are from Google Quantum AI, <a href="https://doi.org/10.5281/zenodo.6804040">Data for “Suppressing quantum errors by scaling a surface code logical qubit”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Runs of 3 rounds with the 17-qubit code, packed for this page. This is not a Google project.</p>
   <p class="small">Built with <a href="https://github.com/ambujone/frugl">frugl</a></p>
-</footer>
+</section>
 </div>
 </main>
+<div class="dock"><div><button id="prev" type="button" aria-label="Back" disabled>←</button><p id="hint" class="small"></p><button id="main" type="button" class="go" hidden></button></div></div>
 <noscript>This lesson needs JavaScript because the network trains in your browser.</noscript>
 <script src="train/runs.js"></script>
 <script src="train/page.js"></script>

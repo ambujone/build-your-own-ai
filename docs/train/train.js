@@ -9,8 +9,9 @@ const word = (flip) => flip ? "The bit flipped." : "The bit is still right.";
 function guess(flip) {
   const run = some[at++ % some.length], truth = Runs.truth(run) === 1, next = some[at % some.length];
   rounds++; points += flip === truth;
-  $("told").textContent = `${flip === truth ? "Yes." : "No."} ${word(truth)} You: ${points} of ${rounds}. ${rounds < 3 ? "Next run." : "Hard to see a rule? So let a network find it."}`;
+  $("told").replaceChildren(make("b", { textContent: flip === truth ? "Yes. " : "No. " }), `${word(truth)} You: ${points} of ${rounds}. ${rounds < 3 ? "" : "Hard to see a rule? A network can find one."}`);
   chip.show(next);
+  if (rounds === 3) Way.done("guess");
 }
 $("no").addEventListener("click", () => guess(false)); $("yes").addEventListener("click", () => guess(true));
 
@@ -19,7 +20,7 @@ const curves = [];
 function plot() {
   const c = $("curve"), g = c.getContext("2d"), w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
   c.width = w * dpr; c.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-  if (!base) return;
+  if (!base || !w) return;
   const top = 0.26, low = 0.06, x = (p) => 44 + p * (w - 56), y = (v) => 10 + (1 - (Math.min(v, top) - low) / (top - low)) * (h - 34);
   g.font = "13px system-ui, sans-serif"; g.textBaseline = "middle";
   for (const v of [0.1, 0.15, 0.2, 0.25]) { g.strokeStyle = "#24242a"; g.beginPath(); g.moveTo(44, y(v)); g.lineTo(w - 12, y(v)); g.stroke(); g.fillStyle = "#a9a9b0"; g.textAlign = "right"; g.fillText(Math.round(v * 100) + "%", 38, y(v)); }
@@ -36,60 +37,70 @@ function plot() {
 addEventListener("resize", plot);
 
 // --- Train ---
+// What the result means and which size comes next. The button trains that one right away.
 const NEXT = {
-  linear: "It is no better than always saying “still right”. More training does not help. Give it a hidden layer.",
-  8: "Eight neurons found something. The line of matching is still far away. Go wider.",
-  64: "Close to matching. One more layer can combine what this one found.",
-  "128_64": "",
+  linear: ["It is no better than always saying “still right”. More training does not help. It needs a layer in the middle.", "8", "Add 8 neurons"],
+  8: ["Eight neurons found something. The line of matching is still far away.", "64", "Make it 64 neurons"],
+  64: ["Close to matching. One more layer can combine what this one found.", "128_64", "Add a second layer"],
 };
+const ready = (name, label) => { following = name; Way.action("train", label, train); };
+let following = "linear";
+for (const r of document.querySelectorAll("[name=size]")) r.addEventListener("change", () => ready(r.value, r.value === "linear" ? "Train without a hidden layer" : `Train ${NAMES[r.value]}`));
+$("train").addEventListener("open", plot);
 async function train() {
-  const name = document.querySelector("[name=size]:checked").value, line = [];
-  busy = true; $("go").disabled = $("open").disabled = $("sizes").disabled = true; $("result").hidden = true; mine = null; ask();
+  const name = following, line = [];
+  document.querySelector(`[name=size][value="${name}"]`).checked = true;
+  busy = true; $("sizes").disabled = true; $("intro").hidden = true; mine = null; ask(); Dock.busy("Training");
   curves.push({ name, line });
   try {
     const { seconds, wrong } = await call("train", { name, seed: crypto.getRandomValues(new Uint32Array(1))[0] >>> 1 }, (f) => {
-      line.push([f.step / f.steps, f.wrong]); plot(); chip.show(f.run, { quick: true });
+      line.push([f.step / f.steps, f.wrong]); plot(); chip.show(f.run, { quick: true }); if (Way.here("train")) Dock.busy(`Training ${Math.round(100 * f.step / f.steps)}%`);
       $("learned").textContent = `Step ${many(f.step)} of ${many(f.steps)}. ${percent(f.wrong)} wrong${f.loss ? `, loss ${f.loss.toFixed(3)}` : ""}.`;
       caption("Runs of the chip that it answers while it learns");
     });
     mine = { name, wrong };
     const wins = wrong < base.matching;
-    $("learned").replaceChildren(make("b", { textContent: `${percent(wrong, 2)} wrong` }), ` with ${NAMES[name]}. Matching has ${percent(base.matching, 2)}. ${wins ? "You are ahead on these runs. Now prove it on the sealed ones." : NEXT[name]} The steps took ${seconds.toFixed(1)} s of computing.`);
-    $("open").disabled = false;
+    $("learned").replaceChildren(make("b", { textContent: `${percent(wrong, 2)} wrong` }), ` with ${NAMES[name]}. ${wins ? `Matching has ${percent(base.matching, 2)}. You are ahead after ${seconds.toFixed(1)} s of computing.` : NEXT[name]?.[0] ?? "So close. Every training starts from other random numbers, so try once more."}`);
+    if (wins) Way.done("train"); else ready(NEXT[name]?.[1] ?? name, NEXT[name]?.[2] ?? "Try once more");
+    seal();
     show(name); probe = some[at % some.length]; ask();
-  } catch (e) { $("learned").textContent = `${e.message} Load the page again or try another browser.`; curves.pop(); }
-  busy = false; $("go").disabled = $("sizes").disabled = false; $("go").textContent = "Train again";
+  } catch (e) { $("learned").textContent = `${e.message} Load the page again or try another browser.`; curves.pop(); ready(name, "Try again"); }
+  busy = false; $("sizes").disabled = false;
 }
-$("go").addEventListener("click", train);
 
 // --- Look inside: each bit is a button ---
 const buttons = Runs.places.map((p, i) => { const b = make("button", { type: "button", className: p.warns ? "warns" : "", disabled: true }); b.addEventListener("click", () => turn(i)); return b; });
 for (let look = 0; look < 4; look++) $("bits").append(make("div", {}, `Look ${look + 1}`, ...buttons.filter((_, i) => Runs.places[i].look === look)));
+let pressed = 0, leans = null;
 async function ask() {
   buttons.forEach((b, i) => { const on = probe >>> i & 1; b.disabled = !mine; b.textContent = on; b.ariaPressed = String(!!on); b.ariaLabel = `Look ${Runs.places[i].look + 1}, bit ${i + 1}: ${on ? "change" : "quiet"}`; });
-  if (!mine) { $("chance").textContent = "Train a network first. Then its answer changes here with every bit."; return; }
-  const run = probe, { chance } = await call("ask", { run });
+  if (!mine) { $("chance").textContent = "Train a network first."; return; }
+  const run = probe, before = leans, { chance } = await call("ask", { run });
   if (run !== probe || !mine) return;
-  const meter = make("span", { className: "meter" }); meter.style.setProperty("--p", percent(chance));
-  $("chance").replaceChildren("Your network: ", make("b", { textContent: `${percent(chance, 0)} flipped` }), meter);
-  chip.show(probe, { quick: true, edit: true }); caption("Press a ring to switch that sensor");
+  leans = chance > 0.5;
+  const turned = pressed && before !== null && before !== leans, meter = make("span", { className: "meter" }); meter.style.setProperty("--p", percent(chance));
+  $("chance").replaceChildren("Your network: ", make("b", { textContent: `${percent(chance, 0)} flipped` }), turned ? ". That one bit turned its answer around." : "", meter);
+  if (!Way.here("guess")) { chip.show(probe, { quick: true, edit: true }); caption("Press a ring to switch that sensor"); }
 }
-function turn(i) { if (!mine) return; probe = (probe ^ 1 << i) >>> 0; ask(); }
+function turn(i) { if (!mine) return; probe = (probe ^ 1 << i) >>> 0; if (++pressed === 3) Way.done("why"); ask(); }
 
 // --- The sealed test ---
 let card = null, opened = 0;
-$("open").addEventListener("click", async () => {
-  $("open").disabled = true;
+// A new network finds the test sealed again.
+function seal() { $("sealed").hidden = false; $("result").hidden = true; Way.action("test", "Open the sealed test", open); }
+async function open() {
+  Dock.busy("Counting");
   const r = await call("test"), net = mine, gain = r.known[0] - r.yours, yours = r.yours / r.of;
   const rows = [["Always “still right”", r.never], ...KNOWN.map((n, i) => [n, r.known[i]]), ["Your network", r.yours]].sort((a, b) => b[1] - a[1]);
   $("ladder").replaceChildren(...rows.map(([name, n]) => { const s = make("s"); s.style.setProperty("--p", 100 * n / r.never + "%"); return make("div", { className: name === "Your network" ? "you" : "" }, make("span", { textContent: name }), s, make("span", { textContent: percent(n / r.of, 2) })); }));
-  $("verdict").textContent = gain > 0 ? `You beat matching. Your network makes ${many(gain)} fewer mistakes in ${many(r.of)} runs of a real quantum chip.` : `Not yet. Matching makes ${many(-gain)} fewer mistakes in ${many(r.of)} runs. Go back and train a larger network.`;
+  $("verdict").textContent = gain > 0 ? `You beat matching: ${many(gain)} fewer mistakes in ${many(r.of)} runs of a real quantum chip.` : `Not yet. Matching makes ${many(-gain)} fewer mistakes in ${many(r.of)} runs. A larger network can turn that around.`;
   if (gain > 0) keep("train", percent(yours, 2));
-  $("result").hidden = false; $("verdict").focus();
-  $("card").hidden = $("copy").hidden = gain <= 0; $("copied").textContent = "";
+  $("sealed").hidden = true; $("result").hidden = false; $("text").scrollTop = 0; $("verdict").tabIndex = -1; $("verdict").focus({ preventScroll: true });
+  $("share").hidden = gain <= 0; $("copied").textContent = "";
+  if (gain > 0) Way.done("test"); else Way.action("test", "Go back and train a larger one", () => Way.to("train"));
   if (++opened > 1) $("copied").textContent = `You opened the sealed test ${opened} times now. Each time you choose by it, it proves a little less.`;
   card = { gain, yours, matching: r.known[0] / r.of, name: net.name };
-});
+}
 $("copy").addEventListener("click", async () => {
   const text = `My neural network is wrong in ${percent(card.yours, 2)} of 50,000 runs of Google's quantum chip. The standard algorithm: ${percent(card.matching, 2)}. Train yours in the browser: https://ambujone.github.io/build-your-own-ai/train.html`;
   try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste it wherever your friends are."; } catch { $("copied").textContent = text; }
@@ -115,8 +126,13 @@ async function show(name) {
 show("linear");
 
 ask(); plot();
+Way.action("next", "Find out what broke", () => { location.href = "debug.html"; });
+$("guess").addEventListener("open", () => { if (some.length) { chip.show(some[at % some.length]); caption("4 looks at 8 sensors. The first look is at the top."); } });
+$("why").addEventListener("open", ask);
+Way.start();
+// Who finished the lesson before can go to every screen.
+try { if (localStorage.getItem("course.train")) Way.all(); } catch { /* private window */ }
 call("ready").then((r) => {
   base = r; some = [...r.some]; at = 0; chip.show(some[0]); plot();
-  for (const x of document.querySelectorAll("[data-fill]")) x.textContent = x.dataset.fill === "matching" ? percent(r.matching) : percent(1 - r.never, 0);
-  $("told").textContent = "Orange lights are the sensors that can see a flip."; $("yes").disabled = $("no").disabled = $("go").disabled = false; caption("4 looks at 8 sensors. The first look is at the top.");
+  $("told").textContent = "Orange lights are the sensors that can see a flip."; $("yes").disabled = $("no").disabled = false; ready("linear", "Train the smallest one"); caption("4 looks at 8 sensors. The first look is at the top.");
 }).catch((e) => { $("told").textContent = `${e.message} Load the page again.`; });

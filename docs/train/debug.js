@@ -1,6 +1,8 @@
 // Lesson 2 for engineers: four trainings with one real mistake in each. Run it, name the cause, fix it, run it again.
 "use strict";
 const CAUSES = ["The learning rate is too high", "The learning rate is too low", "It has too few examples", "The answer hides in the input"];
+// What each cause looks like, for the reader who picks the wrong one.
+const LOOKS = ["With a rate that is too high the loss is stuck from the start.", "With a rate that is too low the loss falls slowly and steadily.", "With too few examples blue ends far below orange.", "With a leaked answer orange drops to 0 as well."];
 const GOOD = { name: "128_64" };
 const CASES = [
   { title: "It learned nothing", story: "The training ran to the end without an error.", bad: { name: "hot", steps: 2400 }, cause: 0,
@@ -14,10 +16,12 @@ const CASES = [
 ];
 let at = 0, first = 0, tried = 0, lines = [], base = null, leaked = null;
 
+const marks = CASES.map((c, i) => { const m = make("i", { title: `Case ${i + 1}` }); $("way").append(make("li", {}, m)); return m; });
+
 function plot() {
   const c = $("curve"), g = c.getContext("2d"), w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
   c.width = w * dpr; c.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (!base) return;
+  if (!base || !w) return;
   const x = (p) => 44 + p * (w - 56), y = (v) => 10 + (1 - Math.min(v, 0.26) / 0.26) * (h - 34);
   g.font = "13px system-ui, sans-serif"; g.textBaseline = "middle"; g.textAlign = "right";
   for (const v of [0, 0.05, 0.1, 0.15, 0.2, 0.25]) { g.strokeStyle = "#24242a"; g.beginPath(); g.moveTo(44, y(v)); g.lineTo(w - 12, y(v)); g.stroke(); g.fillStyle = "#a9a9b0"; g.fillText(Math.round(v * 100) + "%", 38, y(v)); }
@@ -26,48 +30,62 @@ function plot() {
 }
 addEventListener("resize", plot);
 
-async function run(settings, button) {
-  button.disabled = true; $("chart").hidden = false;
+async function run(settings, again) {
+  Dock.busy("Training"); $("chart").hidden = false; $("story").hidden = true;
   for (const l of lines) l.old = true;
   const points = []; lines.push({ points });
   try {
     base ??= await call("ready");
-    const r = await call("train", { ...settings, seed: crypto.getRandomValues(new Uint32Array(1))[0] >>> 1 }, (f) => { points.push([f.step / f.steps, f.wrong, f.learned]); plot(); $("state").textContent = `Step ${many(f.step)} of ${many(f.steps)}${f.loss ? `, loss ${f.loss.toFixed(3)}` : ""}`; });
+    const r = await call("train", { ...settings, seed: crypto.getRandomValues(new Uint32Array(1))[0] >>> 1 }, (f) => { points.push([f.step / f.steps, f.wrong, f.learned]); plot(); Dock.busy(`Training ${Math.round(100 * f.step / f.steps)}%`); $("state").textContent = `Step ${many(f.step)} of ${many(f.steps)}${f.loss ? `, loss ${f.loss.toFixed(3)}` : ""}`; });
     $("state").replaceChildren(make("b", { textContent: `${percent(r.wrong)} wrong` }), ` on new runs. ${percent(r.learned)} on the runs that it learned from. Final loss: ${r.loss.toFixed(3)}.`);
     return r;
-  } catch (e) { $("state").textContent = `${e.message} Load the page again or try another browser.`; button.disabled = false; return null; }
+  } catch (e) { $("state").textContent = `${e.message} Load the page again or try another browser.`; Dock.set({ label: "Try again", act: again }); return null; }
 }
 
+// The screens: the start, the four cases, the checklist, the puzzle and the way on.
+const SCREENS = ["intro", "case", "end", "puzzle", "gpt"];
+let screen = "intro";
+function show(id, direction = 1) {
+  screen = id;
+  for (const x of SCREENS) $(x).hidden = x !== id;
+  marks.forEach((m, i) => { m.classList.toggle("now", id === "case" && i === at); m.classList.toggle("past", id !== "intro" && (id !== "case" || i < at)); });
+  $("text").scrollTop = 0; slide($(id), direction);
+}
 function open() {
   const c = CASES[at]; tried = 0; lines = [];
   $("count").textContent = `Case ${at + 1} of ${CASES.length}`; $("title").textContent = c.title; $("story").textContent = c.story; $("state").textContent = "";
-  for (const id of ["chart", "causes", "because", "fix", "next"]) $(id).hidden = true;
-  $("run").hidden = $("run").disabled = false;
+  for (const id of ["chart", "causes", "because"]) $(id).hidden = true;
+  $("story").hidden = false; show("case"); Dock.set({ label: "Run it", act: broken });
 }
-$("run").addEventListener("click", async () => {
-  if (!await run(CASES[at].bad, $("run"))) return;
-  $("run").hidden = true; $("causes").hidden = false;
+async function broken() {
+  if (!await run(CASES[at].bad, broken)) return;
+  $("causes").hidden = false; Dock.set({ hint: "What went wrong?" });
   $("causes").replaceChildren(...CAUSES.map((text, i) => { const b = make("button", { textContent: text }); b.addEventListener("click", () => name(i, b)); return b; }));
-  $("causes").firstChild.focus({ preventScroll: true });
-});
+  $("causes").scrollIntoView({ block: "nearest" });
+}
 async function name(i, button) {
   const c = CASES[at]; tried++; button.disabled = true; $("because").hidden = false;
-  if (i !== c.cause) { $("because").textContent = "That would look different. Compare the two curves with the constant answer."; return; }
+  if (i !== c.cause) { $("because").textContent = `${LOOKS[i]} Is that what you see?`; $("because").scrollIntoView({ block: "nearest" }); return; }
   if (tried === 1) first++;
-  button.classList.add("right"); for (const b of $("causes").children) b.disabled = true;
+  button.classList.add("right"); $("causes").replaceChildren(button);
   $("because").textContent = c.why;
   if (c.bad.leak) { const r = await call("test"); leaked = { points: lines[0].points, real: r.yours / r.of }; $("because").textContent = `${c.why} On ${many(r.of)} runs of the real chip it is ${percent(r.yours / r.of, 0)} wrong.`; }
-  $("fix").hidden = $("fix").disabled = false; $("fix").focus({ preventScroll: true });
+  Dock.set({ label: "Fix it and run again", act: fix }); $("because").scrollIntoView({ block: "nearest" });
 }
-$("fix").addEventListener("click", async () => {
-  if (!await run(GOOD, $("fix"))) return;
-  $("fix").hidden = true; $("next").textContent = at + 1 < CASES.length ? "Next case" : "See your result"; $("next").hidden = false; $("next").focus({ preventScroll: true });
-});
-$("next").addEventListener("click", () => {
-  if (++at < CASES.length) { open(); $("case").focus({ preventScroll: true }); $("case").scrollIntoView(); return; }
-  keep("debug", first);
-  $("case").hidden = $("intro").hidden = true; $("end").hidden = false; $("score").textContent = `You found ${first} of 4 at the first look.`; $("score").focus(); scrollTo(0, 0);
-});
+async function fix() {
+  $("causes").hidden = $("because").hidden = true;
+  if (!await run(GOOD, fix)) return;
+  Dock.set({ label: at + 1 < CASES.length ? "Next case" : "See your result", act: next });
+}
+function next() {
+  if (++at < CASES.length) return open();
+  keep("debug", first); $("score").textContent = `You found ${first} of 4 at the first look.`;
+  end();
+}
+function end(direction) { show("end", direction); Dock.set({ label: "Get your puzzle", act: () => puzzle() }); }
+function puzzle(direction) { show("puzzle", direction); Dock.set({ label: "What comes next", act: gpt, back: () => end(-1) }); }
+function gpt() { show("gpt"); Dock.set({ label: "Watch a tiny GPT learn", act: () => { location.href = "lesson-1.html"; }, back: () => puzzle(-1) }); }
+
 // --- The puzzle to share ---
 const ADDRESS = "ambujone.github.io/build-your-own-ai/debug.html";
 $("copy").addEventListener("click", async () => {
@@ -87,4 +105,6 @@ $("card").addEventListener("click", () => {
   say(`Run it yourself: ${ADDRESS}`, 56, 590, 24, "#f4f4f5", 600);
   c.toBlob((blob) => { const url = URL.createObjectURL(blob); make("a", { href: url, download: "why-does-it-fail.png" }).click(); setTimeout(() => URL.revokeObjectURL(url), 10000); });
 });
-open();
+// A swipe or an arrow key does what the bar does where nothing has to be run first.
+gestures(() => { if (!$("prev").disabled) $("prev").click(); }, () => { if (["end", "puzzle"].includes(screen)) $("main").click(); });
+show("intro"); Dock.set({ label: "Open case 1", act: open });
