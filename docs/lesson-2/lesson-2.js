@@ -3,7 +3,7 @@
 "use strict";
 {
   const { $, $$, make, go, enter, broke } = Course, stage = $(".stage"), light = Scene.on(stage), at = (screen, q) => $(`[data-screen=${screen}] ${q}`);
-  const worker = new Worker("life-worker.js"), waits = new Map(), LABELS = ["Home", "Job", "Pet"];
+  const worker = new Worker("lesson-2/life-worker.js"), waits = new Map(), LABELS = ["Home", "Job", "Pet"];
   let jobs = 0, name = "", words = [], friend = null, lives = new Set(), watch = null, practised = null, fact = "";
   worker.onmessage = ({ data: m }) => { if (m.live) { if (m.live.error) broke(new Error(m.live.error)); else watch?.(m.live); return; } const w = waits.get(m.job); if (!w) return; if (m.frame) return w.frame(m.frame); waits.delete(m.job); if (m.error) w.no(new Error(m.error)); else w.ok(m); };
   worker.onerror = () => broke(new Error("The program did not load."));
