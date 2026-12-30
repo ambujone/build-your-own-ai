@@ -1,0 +1,51 @@
+/* The look of the lessons for engineers. Orange is always the reader's network. */
+:root { --fg: #f4f4f5; --muted: #a9a9b0; --bg: #0b0b0e; --card: #15151a; --line: #2e2e34; --edge: #55555f; --yours: #f47230; --known: #5aa2f5; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color-scheme: dark; }
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, p, ol, figure, fieldset, pre { margin: 0; padding: 0; border: 0; }
+h1, h2, .big { font-weight: 750; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(36px, 4.4vw, 58px); } h2 { font-size: clamp(27px, 3vw, 38px); } .big { font-size: clamp(24px, 2.6vw, 32px); outline: none; }
+a { color: #8fc1f7; text-underline-offset: 3px; }
+i { font-style: normal; color: #ffc9a8; }
+:focus-visible { outline: 3px solid var(--known); outline-offset: 2px; }
+.small { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+nav { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 18px 32px; font-size: 15px; color: var(--muted); } nav a { color: var(--fg); font-weight: 700; text-decoration: none; }
+main { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 56px; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.sky { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; } .sky canvas { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; } #caption { position: absolute; inset: auto 0 28px; text-align: center; }
+.text { grid-column: 1; grid-row: 1; }
+section { display: grid; gap: 18px; align-content: center; padding: 72px 0; } #guess { min-height: 100vh; min-height: 100svh; }
+button { min-height: 50px; padding: 10px 22px; font: inherit; font-weight: 650; color: var(--fg); background: #1d1d22; border: 1px solid var(--edge); border-radius: 12px; cursor: pointer; } button:hover:enabled { border-color: #a0a0aa; } button:disabled { opacity: 0.4; cursor: default; }
+.go { background: var(--yours); border-color: var(--yours); color: #16100c; justify-self: start; } .row { display: flex; flex-wrap: wrap; gap: 12px; } #guess .row button { flex: 1; }
+.told { min-height: 56px; } .told b, .big b { color: var(--yours); }
+.use { padding-left: 16px; border-left: 3px solid var(--yours); }
+#sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } #sizes input { position: absolute; opacity: 0; } #sizes span { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; color: var(--muted); cursor: pointer; } #sizes b { display: block; font-size: 16px; color: var(--fg); } #sizes input:checked + span { border-color: var(--yours); box-shadow: inset 0 0 0 1px var(--yours); } #sizes input:focus-visible + span { outline: 3px solid var(--known); outline-offset: 2px; } #sizes:disabled { opacity: 0.6; }
+#curve { display: block; width: 100%; height: 260px; } figcaption { margin-top: 8px; }
+.steps { display: grid; gap: 14px; padding-left: 26px; } .steps li::marker { color: var(--yours); font-weight: 700; }
+.bits { display: grid; gap: 8px; } .bits div { display: grid; grid-template-columns: 64px repeat(8, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 14px; color: var(--muted); } .bits button { min-height: 40px; padding: 0; font: 600 16px var(--mono); border-radius: 8px; border-color: var(--line); color: var(--muted); } .bits [aria-pressed=true] { background: #1d3d66; border-color: var(--known); color: #fff; } .bits .warns[aria-pressed=true] { background: #6d2f0e; border-color: var(--yours); }
+.meter { display: block; height: 10px; margin-top: 10px; border-radius: 5px; background: var(--line); overflow: hidden; } .meter::before { content: ""; display: block; width: var(--p); height: 100%; background: var(--yours); transition: width 0.25s; }
+#result { display: grid; gap: 22px; } .ladder { display: grid; gap: 8px; font-size: 15px; } .ladder div { display: grid; grid-template-columns: 11.5em minmax(0, 1fr) 4em; gap: 12px; align-items: center; color: var(--muted); } .ladder span:last-child { text-align: right; font-variant-numeric: tabular-nums; } .ladder s { display: block; width: var(--p); height: 20px; border-radius: 4px; background: #3a3a42; } .ladder .you { color: var(--fg); font-weight: 700; } .ladder .you s { background: var(--yours); }
+pre { max-height: 520px; padding: 18px; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font: 13px/1.6 var(--mono); color: #c9c9d0; } pre .key { color: #ffc9a8; } pre .note { color: #8b8b96; }
+.question { display: grid; gap: 10px; } .question + .question { margin-top: 22px; } .question button { text-align: left; font-weight: 500; } .question .right { border-color: var(--yours); color: #ffc9a8; opacity: 1; }
+footer { display: grid; gap: 10px; padding: 40px 0 56px; }
+@media (max-width: 900px) {
+  main { display: block; padding: 0 20px; } nav { padding: 14px 20px; }
+  .sky { z-index: 2; height: 38svh; margin: 0 -20px; padding-top: 40px; background: linear-gradient(var(--bg) 92%, transparent); } #caption { display: none; }
+  section { padding: 40px 0; } #guess { min-height: 0; padding-top: 12px; } h1 { font-size: 32px; } body { font-size: 17px; }
+  .ladder div { grid-template-columns: 8.5em minmax(0, 1fr) 3.6em; } .bits div { grid-template-columns: 48px repeat(8, minmax(0, 1fr)); gap: 4px; } section { scroll-margin-top: 38svh; }
+}
+@media (max-height: 640px) and (max-width: 900px) { .sky { position: relative; } }
+.one { display: block; max-width: 720px; padding-top: 56px; } .one section { padding: 40px 0; outline: none; } .one h1 { font-size: clamp(34px, 5vw, 54px); }
+.causes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .causes button { text-align: left; font-weight: 550; } .causes .right { border-color: var(--yours); color: #ffc9a8; opacity: 1; }
+.yours { color: var(--yours); } .known { color: var(--known); } a.go { display: inline-block; padding: 12px 24px; border-radius: 12px; font-weight: 650; text-decoration: none; color: #16100c; }
+@media (max-width: 560px) { .causes { grid-template-columns: 1fr; } }
+/* The first page. */
+.home { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; } .home canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home > div { position: relative; display: grid; align-content: center; gap: 24px; justify-items: start; max-width: 1280px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 72px 32px 40px; pointer-events: none; } .home a { pointer-events: auto; }
+.home h1 { font-size: clamp(42px, 6.2vw, 84px); max-width: 10ch; letter-spacing: -0.035em; line-height: 1; } .home p { max-width: 31em; } .home .go { padding: 16px 32px; font-size: 20px; }
+.path { display: block; max-width: 980px; margin: 0 auto; padding: 72px 32px; } .path h2 { margin-bottom: 28px; }
+.path ol { list-style: none; border-top: 1px solid var(--line); } .path li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); } .path li > b { color: var(--yours); font-variant-numeric: tabular-nums; } .path li strong, .path li a { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg); } .path li a { text-decoration-color: var(--yours); } .path li.soon > b, .path li.soon strong { color: var(--muted); } .path li span { color: var(--muted); }
+.path.made { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; } .made img { width: 72px; height: 72px; } .made p { flex: 1 1 18em; }
+@media (max-width: 900px) { .home > div { align-content: start; padding: 76px 20px 20px; gap: 16px; } .path { padding: 40px 20px; } .path li { grid-template-columns: 1.6em minmax(0, 1fr); gap: 6px 12px; } .path li span { grid-column: 2; } }
