@@ -1,5 +1,5 @@
 // The AI of lesson 1. It learns 1,899 dinosaur names letter by letter with the program names.frugl and then writes new ones.
-// It follows docs/teach/worker.js of frugl (MIT). The worker, the page and the checks load this file.
+// It follows docs/teach/worker.js of frugl (MIT). The worker and the pages load this file.
 "use strict";
 const Dino = (() => {
   const SIGNS = 64, LINE = 32, BATCH = 16, RATE = 0.01, PASSES = 14, LIMIT = 17000, LONGEST = 14, MOST = 24;

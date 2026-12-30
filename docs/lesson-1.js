@@ -147,7 +147,7 @@
   };
   $("#again").onclick = () => { $("#name").value = ""; $("#tell .note").textContent = ""; go("tell"); $("#name").focus(); };
   enter.send = () => { note.textContent = ""; $("#whose").value = ""; $("#copy").textContent = "Send yours"; };
-  enter.end = () => { Course.finish(1); Reward.finish(1, own); Course.code($("#code"), /m\.head\.T|p = p - lr|cross_entropy/, "names").catch(() => {}); };
+  enter.end = () => { Reward.finish(1, own); Course.code($("#code"), /m\.head\.T|p = p - lr|cross_entropy/, "names").catch(() => {}); };
   // The creature steps aside for screens with much text.
   for (const s of ["check", "use", "end"]) { const was = enter[s]; enter[s] = (x) => { was(x); stage.hidden = true; }; }
   for (const s of ["tell", "learn", "born", "pick", "send"]) { const was = enter[s]; enter[s] = (x) => { clearInterval(turn); stage.hidden = false; stage.classList.toggle("low", s === "pick" || s === "send"); was?.(x); }; }

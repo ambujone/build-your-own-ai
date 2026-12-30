@@ -143,7 +143,6 @@
   $("#again").onclick = () => { $("#name").value = ""; $("#home").value = ""; $("#friend").value = ""; light.figure(0); light.show(["lighthouse", "wizard", "giraffe"], [0, 0, 0]); go("tell"); $("#name").focus(); };
   enter.send = (box) => { friend = null; $(".claim", box).textContent = title; $("#meet .note").textContent = ""; shown(false); light.show(words, [0, 0, 0]); };
   enter.end = () => {
-    Course.finish(2);
     // What the collection of the reader keeps, at most 40 characters.
     const pet = `${/^[aeiou]/.test(words[2]) ? "an" : "a"} ${words[2]}`, long = `${name}, ${words[1]} with ${pet}`;
     Reward.finish(2, [...long].length <= 40 ? long : `The ${words[1]} with ${pet}`);

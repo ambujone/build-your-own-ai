@@ -48,7 +48,7 @@ const Sides = (() => {
   const MOST = 8;
   function wrong(text) {
     const words = text.split(" ");
-    return words.length > MOST ? `Please use at most ${MOST} words.` : Mind.wrong(words.slice(0, 4).join(" "), "fact") || (words.length > 4 && Mind.wrong(words.slice(4).join(" "), "fact")) || "";
+    return words.length > MOST ? `Please use at most ${MOST} words.` : Words.wrong(words.slice(0, 4).join(" "), "fact") || (words.length > 4 && Words.wrong(words.slice(4).join(" "), "fact")) || "";
   }
   // A link holds a question of this list and no other, so that nobody can write about a person with it: Who-burned-the-rice.
   const ASKED = ["Who should fly the plane?", "Who burned the rice?", "Who ate my lunch?"], packed = (q) => q.slice(0, -1).replaceAll(" ", "-");
