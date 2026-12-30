@@ -1,18 +1,29 @@
 <p align="center">
-  <a href="https://ambujone.github.io/build-your-own-ai/"><img src="docs/img/chip.webp" width="100%" alt="Learn to build AI. Start with a quantum computer. Lights rise above Google's quantum chip, one for each sensor that saw a change. Built with frugl"></a>
+  <a href="https://ambujone.github.io/build-your-own-ai/"><img src="docs/img/chip.webp" width="100%" alt="Build an AI that you own. Lights rise above Google's quantum chip, one for each sensor that saw a change. Built with frugl"></a>
 </p>
 
-<h1 align="center">Build your own AI</h1>
+<h1 align="center">Build an AI that you own</h1>
 
 <p align="center">
   <b>A free hands-on course for people who code.</b><br>
-  In lesson 1 you train a neural network in your browser on real data from Google's quantum chip.<br>
-  Then you prove that it beats the standard algorithm on 50,000 runs that it never saw.
+  You start with a network that reads a real quantum chip in your browser.<br>
+  You end with an open model that you fine-tuned on your laptop and that your own app calls.
 </p>
 
 <h3 align="center"><a href="https://ambujone.github.io/build-your-own-ai/train.html">Start lesson 1</a></h3>
 
-<p align="center">Free. No account and nothing to install.</p>
+<p align="center">Free. Lessons 1 and 2 are open. No account and nothing to install.</p>
+
+## You can code. Now learn to build AI.
+
+| | You do | You can then | You keep |
+|---|---|---|---|
+| 1 | [**Train a network**](https://ambujone.github.io/build-your-own-ai/train.html) that beats the standard algorithm on a quantum chip | explain loss, gradients and hidden layers and prove that a model is good | your network's score on a card |
+| 2 | [**Fix four broken trainings**](https://ambujone.github.io/build-your-own-ai/debug.html). One is 100% right in the lab and 27% wrong on the real chip | read the curves and spot a bad learning rate, overfitting and a leaked answer | a checklist and a puzzle for your colleagues |
+| 3 | **Build a GPT** (coming next) | say what tokens and attention do and why a language model makes things up | a small GPT |
+| 4 | **Run a model fast** (coming) | choose the sampling and work out what fits in your memory | an open model on your computer |
+| 5 | **Prompt it and measure it** (coming) | test prompts like code | a prompt with a score |
+| 6 | **Fine-tune and serve your own** (coming) | teach an open model your work and call it from your app | your own model |
 
 ## Can you beat 9.03%?
 
@@ -24,17 +35,6 @@
 | Tensor network, the best known one here | 7.46% |
 
 <a href="https://ambujone.github.io/build-your-own-ai/train.html"><img src="docs/img/lesson-1.png" width="100%" alt="Lesson 1: the error of your network falls below the line of the standard algorithm while the lights of the chip stand next to it"></a>
-
-## You can code. Now learn to build AI.
-
-| | You do | You can then |
-|---|---|---|
-| 1 | [**Train a network**](https://ambujone.github.io/build-your-own-ai/train.html) on a quantum chip's errors | explain loss, gradients and hidden layers and prove that a model is good |
-| 2 | [**Fix four broken trainings**](https://ambujone.github.io/build-your-own-ai/debug.html). One scores 100% and is the most dangerous | read the curves and spot a bad learning rate, overfitting and a leaked answer |
-| 3 | **Build a GPT** (next) | say what tokens and attention do and why a language model makes things up |
-| 4 | **Run a model fast** | choose the sampling and work out what fits in your memory |
-| 5 | **Prompt it and measure it** | test prompts like code |
-| 6 | **Fine-tune and serve your own** | teach an open model your work and call it from your app |
 
 ## This is the whole network
 
