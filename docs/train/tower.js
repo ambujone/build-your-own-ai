@@ -3,6 +3,7 @@
 (async () => {
   const sky = document.getElementById("tower"), g = sky.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, LOOKS = 10, BEAT = 380, HOLD = 3600;
   const chip = await fetch("train/tower.json").then((r) => r.json()), spot = ([r, c]) => [(c - 5) / 4, (r - 5) / 4], sensors = chip.sensors.map(spot), qubits = chip.qubits.map(spot);
+  const tiles = document.querySelector(".have");
   let at = -1, born = -1e9, lit = [], own, turn = 0.62, lean = 0, want = 0;
   const glow = (rgb) => {
     const c = Object.assign(document.createElement("canvas"), { width: 128, height: 128 }), x = c.getContext("2d"), f = x.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -23,7 +24,7 @@
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
     const age = still ? 1e9 : now - born, time = Math.min(LOOKS - 0.001, age / BEAT), gone = still ? 0 : Math.max(0, (age - LOOKS * BEAT - HOLD + 700) / 700);
     lean += (want - lean) * 0.05; if (!still) turn += 0.0014;
-    const size = small ? Math.min(w * 0.42, h * 0.2) : Math.min(w * 0.29, h * 0.46), cx = small ? w / 2 : w * 0.69, cy = small ? h * 0.88 : h * 0.79, tilt = 0.4, rise = (small ? h * 0.27 : h * 0.6) / LOOKS, ca = Math.cos(turn + lean), sa = Math.sin(turn + lean);
+    const size = small ? Math.min(w * 0.42, h * 0.2) : Math.min(w * 0.27, h * (tiles ? 0.37 : 0.46)), cx = small ? w / 2 : w * 0.69, cy = small ? h * 0.88 : h * (tiles ? 0.6 : 0.79), tilt = 0.4, rise = (small ? h * 0.27 : h * (tiles ? 0.47 : 0.6)) / LOOKS, ca = Math.cos(turn + lean), sa = Math.sin(turn + lean);
     const see = ([x, y], z) => { const u = x * ca - y * sa, v = x * sa + y * ca, near = 1 / (1 - v * 0.16); return [cx + u * size * near, cy + v * size * tilt * near - z * rise, near]; };
     const wide = size * 1.8, floor = g.createRadialGradient(cx, cy, 0, cx, cy, wide);
     floor.addColorStop(0, "rgba(70,80,120,0.3)"); floor.addColorStop(1, "rgba(70,80,120,0)");
