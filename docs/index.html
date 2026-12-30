@@ -29,11 +29,11 @@
     <h1>Build an AI that you own.</h1>
     <p>You start with a network that reads a real quantum chip in your browser. You end with an open model that you fine-tuned on your laptop and that your own app calls.</p>
     <a class="go" id="start" href="train.html">Start lesson 1</a>
-    <p class="small" id="so-far">Lessons 1 and 2 are open. No account, no GPU and nothing to install.</p>
+    <p class="small" id="so-far">Lessons 1 to 3 are open. No account, no GPU and nothing to install.</p>
     <ol class="have" aria-label="What you have after each of the six lessons">
       <li><a href="train.html"><b>1</b>A network that beats the standard algorithm</a></li>
       <li><a href="debug.html"><b>2</b>Four broken trainings that you fixed</a></li>
-      <li><b>3</b>A GPT that you built<i>coming next</i></li>
+      <li><a href="gpt.html"><b>3</b>A GPT that writes your commit messages</a></li>
       <li><b>4</b>A model that fits your memory<i>coming</i></li>
       <li><b>5</b>A prompt with a score<i>coming</i></li>
       <li><b>6</b>Your own fine-tuned model<i>coming</i></li>
@@ -66,7 +66,7 @@
 
 <section class="path" id="path">
   <h2>The course</h2>
-  <p class="small">Lessons 1 and 2 are open. The others are being built.</p>
+  <p class="small">Lessons 1 to 3 are open. Your feedback on them shapes the others.</p>
   <ol class="lessons">
     <li id="one"><div><p class="tag">Lesson 1</p><h3><a href="train.html">Train a network that reads a quantum chip</a></h3>
       <p>Guess first. Then let four networks try, from 50 to 11,586 weights. Open a sealed test to see if yours beats the standard algorithm.</p>
@@ -78,10 +78,11 @@
       <p class="learn">Learning rate, overfitting, leaked answers</p>
       <p><b>You keep:</b> a four-step checklist and a puzzle for your colleagues</p></div>
       <p class="number"><b>100%</b> right in the lab and 27% wrong on the real chip. You find out why.</p></li>
-    <li class="soon"><div><p class="tag">Lesson 3, coming next</p><h3>Build a GPT</h3>
-      <p>The same training loop learns to write. Look inside while it picks the next piece of text.</p>
-      <p class="learn">Tokens, attention, why language models make things up</p>
-      <p><b>You keep:</b> a small GPT and its program</p></div></li>
+    <li id="three"><div><p class="tag">Lesson 3</p><h3><a href="gpt.html">Build a GPT</a></h3>
+      <p>Write its three key lines and let a real compiler check them. Your first GPT cheats, so find out how. Then teach the honest one your own git log.</p>
+      <p class="learn">Tokens, attention, the causal mask, temperature, why language models make things up</p>
+      <p><b>You keep:</b> a GPT that writes like your team and a puzzle: which commit message is real?</p></div>
+      <p class="number"><b>3 lines</b> of code are yours. It trains in under a minute on a laptop.</p></li>
     <li class="soon"><div><p class="tag">Lesson 4, coming</p><h3>Run a model fast</h3>
       <p>Take an open model, make it fit on your computer and see where the time of each word goes.</p>
       <p class="learn">Sampling, KV cache, rounded weights, memory</p>

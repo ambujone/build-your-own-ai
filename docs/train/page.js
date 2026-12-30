@@ -7,7 +7,7 @@ const percent = (x, digits = 1) => (100 * x).toFixed(digits) + "%", many = (n) =
 const keep = (key, value) => { try { localStorage.setItem("course." + key, value); } catch { /* private window */ } };
 
 // --- The worker ---
-const worker = new Worker("train/worker.js"), jobs = new Map();
+const worker = new Worker(document.body.dataset.worker ?? "train/worker.js"), jobs = new Map();
 let last = 0;
 const call = (type, more = {}, frame) => new Promise((ok, no) => { const job = ++last; jobs.set(job, { ok, no, frame }); worker.postMessage({ job, type, ...more }); });
 worker.onmessage = ({ data }) => { const job = jobs.get(data.job); if (data.frame) return job.frame?.(data.frame); jobs.delete(data.job); data.error ? job.no(new Error(data.error)) : job.ok(data); };
@@ -25,7 +25,7 @@ const Dock = (() => {
       $("hint").textContent = act ? "" : hint; $("hint").hidden = !!act;
       $("prev").disabled = !back; $("prev").onclick = back;
     },
-    busy(text) { $("main").disabled = true; $("main").textContent = text; },
+    busy(text) { $("hint").hidden = true; $("main").hidden = false; $("main").disabled = true; $("main").textContent = text; },
   };
 })();
 // A new screen comes from the right and an earlier one from the left.
@@ -37,7 +37,7 @@ function slide(box, direction) {
 // Swipes and arrow keys. What you can drag or scroll sideways keeps its own swipe and so do the edges, where the browser goes back.
 function gestures(back, on) {
   let from = null;
-  const own = (x) => x.closest("canvas, pre, input, .bits");
+  const own = (x) => x.closest("canvas, pre, input, textarea, .bits");
   addEventListener("touchstart", (e) => { const t = e.touches[0]; from = e.touches.length > 1 || own(e.target) || t.clientX < 28 || t.clientX > innerWidth - 28 ? null : [t.clientX, t.clientY, e.timeStamp]; }, { passive: true });
   addEventListener("touchend", (e) => {
     if (!from) return;
@@ -69,7 +69,7 @@ const Way = (() => {
     parts.forEach((p, k) => { p.hidden = k !== i; });
     document.querySelector("main").classList.toggle("chip", "chip" in parts[i].dataset);
     if (remember && from >= 0) history.pushState({ at: i }, "", "#" + parts[i].id);
-    document.title = `${parts[i].dataset.name} | Lesson 1: train a network`;
+    document.title = `${parts[i].dataset.name} | ${document.body.dataset.lesson ?? "Lesson 1: train a network"}`;
     $("text").scrollTop = 0; slide(parts[i], from < 0 ? 0 : Math.sign(i - from)); bar();
     parts[i].dispatchEvent(new Event("open"));
   }

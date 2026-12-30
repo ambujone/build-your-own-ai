@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Build a GPT that writes your commit messages</title>
+<meta name="description" content="Write the three lines that make a GPT work, train it in your browser in under a minute and then teach it your own git log. Nothing leaves the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ambujone.github.io/build-your-own-ai/gpt.html">
+<meta property="og:title" content="Build a GPT that writes your commit messages">
+<meta property="og:description" content="Write the three lines that make a GPT work, train it in your browser and teach it your own git log.">
+<meta property="og:image" content="https://ambujone.github.io/build-your-own-ai/img/gpt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="train/train.css">
+</head>
+<body class="lesson" data-worker="train/gpt-worker.js" data-lesson="Lesson 3: build a GPT">
+<nav><a href="./">Build your own AI</a><ol id="way" aria-label="The steps of this lesson"></ol><span>Lesson 3 of 6</span></nav>
+<main class="one">
+<div class="text" id="text">
+<section id="real" data-name="Real or GPT" data-hint="Which one is real?" data-on="Build that GPT">
+  <h1>Two of these were written by a GPT that you can build.</h1>
+  <p>One is a real commit message from an open source project. Which one?</p>
+  <div id="lines" class="causes one-row lines"></div>
+  <p id="told" class="told" aria-live="polite"></p>
+</section>
+
+<section id="pieces" data-read data-name="Pieces" data-on="What does it learn from?" hidden>
+  <h2>It reads pieces and not letters</h2>
+  <p>Type something. Common neighbours were joined until there were 512 pieces. Each one is a number.</p>
+  <input id="typed" class="field" aria-label="Text to cut into pieces" value="fix(train): keep the tokenizer" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div id="cut" class="pieces" aria-live="polite"></div>
+  <p>These pieces are <i>tokens</i>. Large models work the same way, so they never see the letters of a word. That is why they can miscount them.</p>
+</section>
+
+<section id="target" data-line data-name="Line 1: what it learns" data-hint="Fill in the line" data-on="How does it look back?" hidden>
+  <h2>Nobody has to label the data</h2>
+  <p><i>batch.idx</i> is a stretch of 32 pieces. <i>batch.tgt</i> is the same text one piece later. What should the GPT predict?</p>
+</section>
+
+<section id="score" data-line data-name="Line 2: attention" data-hint="Fill in the line" data-on="Train your GPT" hidden>
+  <h2>Let every piece look at the others</h2>
+  <p>Each piece asks with a <i>query</i> and offers a <i>key</i>. Multiply every query with every key. A high score means: this one matters to me.</p>
+</section>
+
+<section id="cheat" data-name="First training" data-hint="Train it first" data-on="Find out why" hidden>
+  <h2>Your GPT is ready to learn</h2>
+  <p id="cheat-says">It starts with 4,040 commit messages and random weights. A loss of 6.2 is pure guessing.</p>
+  <figure><canvas id="cheat-curve" class="loss" role="img" aria-label="The loss while the GPT trains"></canvas><figcaption class="small">Loss <span class="known">while it learns</span> and <span class="yours">when it has to write</span></figcaption></figure>
+  <ol id="cheat-wrote" class="wrote" aria-label="What it writes"></ol>
+</section>
+
+<section id="why" class="question" data-name="What went wrong" data-hint="Pick an answer" data-on="Fix that line" hidden>
+  <h2>Almost no loss and nothing to read. What happened?</h2>
+  <div class="causes one-row">
+    <button data-why="A small GPT writes badly, but it does write. And a loss near 0 is too good for 2 layers.">It is too small</button>
+    <button data-right data-why="Each piece could look at the next one and copy it. When it writes there is no next piece yet. This is a leaked answer, as in lesson 2.">It could see the answer</button>
+    <button data-why="Then the loss would stay high. It fell to almost 0.">The learning rate is too high</button>
+  </div>
+  <p class="told" aria-live="polite"></p>
+</section>
+
+<section id="mask" data-line data-name="Line 3: the mask" data-hint="Fix the line" data-on="Train it again" hidden>
+  <h2>Hide the future</h2>
+  <p><i>softmax</i> turns the scores into shares that add up to 100%. Before that, <i>causal_mask</i> removes every score that looks ahead.</p>
+</section>
+
+<section id="train" data-name="Train your GPT" data-hint="Train it first" data-on="Write with it" hidden>
+  <h2>Now it has to learn to write</h2>
+  <p id="train-says">The same program with your line. Watch what it writes while it learns.</p>
+  <figure><canvas id="train-curve" class="loss" role="img" aria-label="The loss while the GPT trains"></canvas><figcaption class="small">Loss <span class="known">while it learns</span> and <span class="yours">when it has to write</span></figcaption></figure>
+  <ol id="train-wrote" class="wrote" aria-label="What it writes"></ol>
+</section>
+
+<section id="write" data-read data-name="Write" data-on="Is it true what it writes?" hidden>
+  <h2>It picks one piece at a time</h2>
+  <p>Press a piece or type your own start. The <i>temperature</i> says how often it takes an unlikely one.</p>
+  <input id="start" class="field" aria-label="The start of a commit message" value="fix(" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div id="warmth" class="choose" role="group" aria-label="Temperature"><button data-t="0.2" aria-pressed="false">0.2</button><button data-t="0.7" aria-pressed="true">0.7</button><button data-t="1.5" aria-pressed="false">1.5</button></div>
+  <div id="top" class="top" aria-label="The five most likely next pieces"></div>
+  <div class="row wide"><button id="rest">Write the rest</button><button id="clear">Start again</button></div>
+</section>
+
+<section id="truth" class="question" data-name="Is it true" data-hint="Pick an answer" data-on="Read the whole program" hidden>
+  <h2>Your GPT wrote this. Did it happen?</h2>
+  <ol class="wrote"><li id="claim"></li></ol>
+  <div class="causes one-row">
+    <button data-why="The page looked. This line is not in the log.">Yes, it read it in the log</button>
+    <button data-right data-why="It only knows which piece often comes next. A chat AI has far more pieces and weights and still learns this way. So check names, numbers and quotes yourself.">Nobody checked, it only sounds right</button>
+    <button data-why="To lie it would have to know what happened. It does not.">No, it is lying</button>
+  </div>
+  <p class="told" aria-live="polite"></p>
+</section>
+
+<section id="read" class="tall" data-read data-name="The program" data-on="Teach it your own commits" hidden>
+  <h2>This is a whole GPT</h2>
+  <p>Your three lines are in it. GPT-2 has the same main parts with 12 layers in place of 2 and 768 numbers for a piece in place of 96. <a href="https://github.com/ambujone/frugl">frugl</a> compiled it for your browser.</p>
+  <pre id="program" tabindex="0" aria-label="The program"></pre>
+</section>
+
+<section id="own" data-read data-name="Your own log" data-on="Get your puzzle" hidden>
+  <h2>Now teach it your commits</h2>
+  <p>Run this in one of your repositories and paste the result. Your text stays in this page. No log here? Go on, your GPT is ready.</p>
+  <div class="code">git log --format=%s | head -5000</div>
+  <textarea id="paste" class="field" aria-label="Your commit messages, one on a line" placeholder="Paste at least 200 lines" autocapitalize="off" spellcheck="false"></textarea>
+  <p id="own-says" class="told" aria-live="polite"></p>
+  <ol id="own-wrote" class="wrote" aria-label="What it writes" hidden></ol>
+</section>
+
+<section id="puzzle" data-read data-name="Your puzzle" data-on="What comes next" hidden>
+  <h2>Can your colleagues tell?</h2>
+  <p>Your GPT wrote two of these. <span id="which"></span></p>
+  <ol id="three" class="wrote"></ol>
+  <div class="row wide"><button id="card">Save it</button><button id="copy">Copy it</button><button id="other">Other lines</button></div>
+  <p id="copied" class="small" aria-live="polite"></p>
+</section>
+
+<section id="next" data-name="What comes next" data-hint="Lessons 4 to 6 follow your feedback" data-on="" hidden>
+  <h2>You built a GPT.</h2>
+  <p>You can now say what tokens, attention, the mask and the temperature do. You also know why a language model makes things up.</p>
+  <p>Lessons 4 to 6 will be: run an open model, test your prompts and fine-tune your own. <b>What should be clearer or harder?</b> <a href="https://github.com/ambujone/build-your-own-ai/issues/new/choose">Tell us where you got stuck</a>. It decides what we build.</p>
+  <p class="small">The commit messages come from <a href="https://github.com/ambujone/frugl">frugl</a>. Built with frugl</p>
+</section>
+</div>
+</main>
+<div class="dock"><div><button id="prev" type="button" aria-label="Back" disabled>←</button><p id="hint" class="small"></p><button id="main" type="button" class="go" hidden></button></div></div>
+<noscript>This lesson needs JavaScript because the GPT trains in your browser.</noscript>
+<script src="train/page.js"></script>
+<script src="train/gpt.js"></script>
+</body>
+</html>
