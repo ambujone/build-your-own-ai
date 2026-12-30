@@ -1,34 +1,63 @@
-# Build your own AI
+<p align="center">
+  <a href="https://ambujone.github.io/build-your-own-ai/"><img src="docs/img/chip.webp" width="100%" alt="Your first neural network reads a quantum computer. Lights rise above Google's quantum chip, one for each sensor that saw a change. Built with frugl"></a>
+</p>
 
-[![Which dinosaur are you? An AI invents one from your name](docs/img/dino.jpg)](https://ambujone.github.io/build-your-own-ai/lesson-1.html)
+<h1 align="center">Build your own AI</h1>
 
-Type your name and watch an AI learn to invent your dinosaur. It trains in your browser in seconds. No account, no install and no code.
+<p align="center">
+  Train it in your browser in seconds on real data from Google's quantum chip.<br>
+  <b>Then prove that it beats the standard algorithm on 50,000 runs that it never saw.</b>
+</p>
 
-### [Which dinosaur are you?](https://ambujone.github.io/build-your-own-ai/lesson-1.html)
+<h3 align="center"><a href="https://ambujone.github.io/build-your-own-ai/train.html">Train it now</a></h3>
 
-## Three lessons of about five minutes
+<p align="center">Free. No account and nothing to install.</p>
 
-| You do | You learn | You take home |
+## Can you beat 9.03%?
+
+| Wrong on the 50,000 sealed runs | |
+|---|---|
+| Always the same answer | 21.53% |
+| Matching, the standard algorithm | 9.03% |
+| **Your network, after about 3 seconds of computing** | **about 8.6%** |
+| Tensor network, the best known one here | 7.46% |
+
+<a href="https://ambujone.github.io/build-your-own-ai/train.html"><img src="docs/img/lesson-1.png" width="100%" alt="Lesson 1: the error of your network falls below the line of the standard algorithm while the lights of the chip stand next to it"></a>
+
+## You can code. Now learn to build AI.
+
+| | You do | You can then |
 |---|---|---|
-| [Let an AI invent your dinosaur](https://ambujone.github.io/build-your-own-ai/lesson-1.html) | How an AI writes | Sounds right? Look it up. |
-| [Make an AI admit that it does not know you](https://ambujone.github.io/build-your-own-ai/lesson-2.html) | Why it answers when it knows nothing | Give it facts. Allow "not there". |
-| [Feed it an opinion and turn it around](https://ambujone.github.io/build-your-own-ai/lesson-3.html) | Who decides what an AI says | Show examples. Ask for both sides. |
+| 1 | [**Train a network**](https://ambujone.github.io/build-your-own-ai/train.html) on a quantum chip's errors | explain loss, gradients and hidden layers and prove that a model is good |
+| 2 | [**Fix four broken trainings**](https://ambujone.github.io/build-your-own-ai/debug.html). One scores 100% and is the most dangerous | read the curves and spot a bad learning rate, overfitting and a leaked answer |
+| 3 | **Build a GPT** (next) | say what tokens and attention do and why a language model makes things up |
+| 4 | **Run a model fast** | choose the sampling and work out what fits in your memory |
+| 5 | **Prompt it and measure it** | test prompts like code |
+| 6 | **Fine-tune and serve your own** | teach an open model your work and call it from your app |
 
-## Earn your certificate
+## This is the whole network
 
-Finish all three and take the test. Your certificate shows your grade and the creature that your AI invented.
+No framework is hidden behind it. You can read [all 42 lines](docs/frugl/decoder_128_64.frugl) with the optimizer and the training:
 
-<img src="docs/img/certificate.jpg" width="560" alt="A certificate for Nora with the grade A+ and a horned dinosaur made of points of light">
+```rust
+fn forward(m: Decoder, seen: i32[BATCH, SENSORS]) -> f32[BATCH, 2] {
+  let x = 2.0 * (seen as f32) - 0.3;
+  let h = relu(x @ m.w1.T + m.b1);
+  let h = relu(h @ m.w2.T + m.b2);
+  return h @ m.out.T + m.bias;
+}
+```
 
-## Can you beat a coin toss?
+<table><tr>
+<td width="110"><a href="https://github.com/ambujone/frugl"><img src="docs/img/frugl.svg" width="90" alt="The frugl logo"></a></td>
+<td><b>Built with <a href="https://github.com/ambujone/frugl">frugl</a></b>, the open source language and compiler for training AI models. It turned those lines into the 70 KB of WebAssembly that train in your tab. The same language fine-tunes open models on your laptop.</td>
+</tr></table>
 
-You get [ten names each day](https://ambujone.github.io/build-your-own-ai/game.html). Which dinosaurs are real and which did an AI make up? Dare a friend to beat your score.
+## Five minutes and no code?
 
-## Look inside
+[Which dinosaur are you?](https://ambujone.github.io/build-your-own-ai/lesson-1.html) An AI invents one from your name. Then see if you can beat a coin toss at [real or AI?](https://ambujone.github.io/build-your-own-ai/game.html)
 
-The AIs run in the page and what you type stays in your browser until you share it. Each one is a short program in [frugl](https://github.com/ambujone/frugl), a free and open source programming language and compiler for training language models. Read the one that [invents your dinosaur](docs/frugl/names.frugl).
-
-Run the course on your own computer:
+## Run it on your computer
 
 ```
 git clone https://github.com/ambujone/build-your-own-ai
@@ -36,14 +65,10 @@ cd build-your-own-ai/docs
 python3 -m http.server
 ```
 
-Then open http://127.0.0.1:8000/.
-
-## Join in
-
-Tell what confused you, try it on your phone or bring an idea for the next lesson. [CONTRIBUTING.md](CONTRIBUTING.md) shows where things live and how to run the tests. Show your dinosaur in [Discussions](https://github.com/ambujone/build-your-own-ai/discussions).
+Open http://127.0.0.1:8000/. Did something confuse you? [Tell us where you got stuck](https://github.com/ambujone/build-your-own-ai/issues/new/choose) or [join in](CONTRIBUTING.md).
 
 [![test](https://github.com/ambujone/build-your-own-ai/actions/workflows/test.yml/badge.svg)](https://github.com/ambujone/build-your-own-ai/actions/workflows/test.yml)
 
 ---
 
-Made by Ambuj A. Licensed under the [MIT license](LICENSE). The real dinosaur names come from the [Paleobiology Database](https://paleobiodb.org/), see [NOTICE.md](NOTICE.md).
+Made by Ambuj A. [MIT license](LICENSE). The measurements are from Google Quantum AI under CC BY 4.0, see [NOTICE.md](NOTICE.md). This is not a Google project.
