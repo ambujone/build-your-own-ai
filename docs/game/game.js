@@ -12,7 +12,7 @@
   const go = (s) => { for (const x of $$("[data-screen]")) x.hidden = x.dataset.screen !== s; scrollTo(0, 0); $(`[data-screen=${s}] h1, [data-screen=${s}] h2`).focus({ preventScroll: true }); };
   const ready = (async () => {
     const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return (await r.text()).trim().split("\n"); };
-    [real, fake] = await Promise.all([get("real.txt"), get("made-up.txt")]);
+    [real, fake] = await Promise.all([get("game/real.txt"), get("game/made-up.txt")]);
     for (const row of real) { const [n, from, to] = row.split(" "); ages.set(n, [from, to]); }
     real = [...ages.keys()];
   })();
