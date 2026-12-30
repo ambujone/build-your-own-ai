@@ -1,0 +1,25 @@
+name: Something does not work
+description: A page that breaks, a button that does nothing or a wrong sentence
+labels: [bug]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Lesson 1, Lesson 2, Lesson 3, Daily game, Test and certificate, Collection, Page behind a shared link, Somewhere else]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got. A picture helps.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, Safari
+    validations:
+      required: true

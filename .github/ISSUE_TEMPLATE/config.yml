@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/ambujone/build-your-own-ai/discussions/categories/q-a
+    about: Questions about the lessons or how the AIs work.
+  - name: Show your dinosaur
+    url: https://github.com/ambujone/build-your-own-ai/discussions/categories/show-and-tell
+    about: Share your creature, your score or your certificate.

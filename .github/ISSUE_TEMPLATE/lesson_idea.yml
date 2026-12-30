@@ -1,0 +1,23 @@
+name: Idea for a lesson
+description: Something about AI that people should try for themselves
+labels: [lesson idea]
+body:
+  - type: textarea
+    id: do
+    attributes:
+      label: What do people do in it?
+    validations:
+      required: true
+  - type: input
+    id: habit
+    attributes:
+      label: Which habit do they take home?
+      placeholder: Sounds right? Look it up.
+    validations:
+      required: true
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to work on this myself.
