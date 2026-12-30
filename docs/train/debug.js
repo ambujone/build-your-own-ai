@@ -65,6 +65,7 @@ $("fix").addEventListener("click", async () => {
 });
 $("next").addEventListener("click", () => {
   if (++at < CASES.length) { open(); $("case").focus({ preventScroll: true }); $("case").scrollIntoView(); return; }
+  keep("debug", first);
   $("case").hidden = $("intro").hidden = true; $("end").hidden = false; $("score").textContent = `You found ${first} of 4 at the first look.`; $("score").focus(); scrollTo(0, 0);
 });
 open();
