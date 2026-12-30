@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [pages, kind, dino, life, sides]
+        test: [pages, kind, dino, life, sides, decoder]
     name: ${{ matrix.test }}
     steps:
       - uses: actions/checkout@v5
