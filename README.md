@@ -1,6 +1,6 @@
 # Build your own AI
 
-[![Which dinosaur are you? An AI invents one from your name](docs/dino.jpg)](https://ambujone.github.io/build-your-own-ai/lesson-1.html)
+[![Which dinosaur are you? An AI invents one from your name](docs/img/dino.jpg)](https://ambujone.github.io/build-your-own-ai/lesson-1.html)
 
 Type your name and watch an AI learn to invent your dinosaur. It trains in your browser in seconds. No account, no install and no code.
 
@@ -18,7 +18,7 @@ Type your name and watch an AI learn to invent your dinosaur. It trains in your 
 
 Finish all three and take the test. Your certificate shows your grade and the creature that your AI invented.
 
-<img src="docs/certificate.jpg" width="560" alt="A certificate for Nora with the grade A+ and a horned dinosaur made of points of light">
+<img src="docs/img/certificate.jpg" width="560" alt="A certificate for Nora with the grade A+ and a horned dinosaur made of points of light">
 
 ## Can you beat a coin toss?
 
