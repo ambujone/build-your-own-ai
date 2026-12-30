@@ -40,11 +40,17 @@
   <p>Keep this order for your own trainings:</p>
   <ol class="steps">
     <li><b>Stuck at the constant answer from the start?</b> The learning rate is too high. Divide it by 10.</li>
-    <li><b>The loss falls and falls and is still high?</b> It is too low. Multiply it by 10.</li>
+    <li><b>The loss falls and falls and is still high?</b> The learning rate is too low. Multiply it by 10.</li>
     <li><b>Great on its own examples and bad on new ones?</b> Get more data, take a smaller model or stop earlier.</li>
     <li><b>Too good to be true?</b> It is. Look for the answer among the inputs.</li>
   </ol>
-  <a class="go" href="./#path">See what comes next</a>
+  <h2>Can your colleagues see it?</h2>
+  <p>Case 4 is the one that reaches production. Send it as a puzzle and see who names the cause.</p>
+  <div class="row"><button id="card" class="go">Save the puzzle</button><button id="copy">Copy the text</button></div>
+  <p id="copied" class="small" aria-live="polite"></p>
+  <h2>Your network answers yes or no. What if it had 64 answers, one for each letter?</h2>
+  <p>Then the same training loop learns to write. That is a GPT and you build one in lesson 3, which is coming next. Until then you can watch a tiny one learn in your browser. It practises on 1,899 real names and makes up its own.</p>
+  <a class="go" href="lesson-1.html">Watch a tiny GPT learn</a>
 </section>
 <footer>
   <p class="small">Measurements: Google Quantum AI, <a href="https://doi.org/10.5281/zenodo.6804040">Data for “Suppressing quantum errors by scaling a surface code logical qubit”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This is not a Google project.</p>
