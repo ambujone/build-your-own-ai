@@ -3,35 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'">
-<title>Build your own AI</title>
-<meta name="description" content="Short lessons. Each ends with an AI that you made. No account, no install and no code.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'">
+<title>Build your own AI: a hands-on course for engineers</title>
+<meta name="description" content="Train a neural network on a real quantum chip's data in seconds. Then debug one, build a GPT and fine-tune a model on your laptop. Free and open source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ambujone.github.io/build-your-own-ai/">
-<meta property="og:title" content="Build your own AI">
-<meta property="og:description" content="Make an AI of your own in your browser in five minutes. No account, no install and no code.">
-<meta property="og:image" content="https://ambujone.github.io/build-your-own-ai/img/dino.jpg">
+<meta property="og:title" content="Your first neural network reads a quantum computer">
+<meta property="og:description" content="Train it in your browser in seconds. A free hands-on AI course for engineers.">
+<meta property="og:image" content="https://ambujone.github.io/build-your-own-ai/img/train.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
-<meta property="og:image:alt" content="Three dinosaurs made of points of light">
-<meta name="theme-color" content="#0c0e12">
+<meta property="og:image:alt" content="Lights rising above a quantum chip, one for each sensor that saw a change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0e">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="shared/course.css">
+<link rel="stylesheet" href="train/train.css">
 </head>
 <body>
-<main><section>
-  <h1>Build your own AI.</h1>
-  <p>Five minutes for each lesson. No account and no code. Each ends with something to send to a friend. Finish all three and take the test for your certificate.</p>
-  <a class="go" href="lesson-1.html">Build your first AI</a>
-  <ol class="list numbers">
-    <li><a href="lesson-1.html"><b>Which dinosaur are you?</b><span class="gray">How does an AI learn to write?</span></a></li>
-    <li><a href="lesson-2.html"><b>Ask an AI who you are</b><span class="gray">Why does it answer when it knows nothing?</span></a></li>
-    <li><a href="lesson-3.html"><b>Feed it an opinion</b><span class="gray">Who decides what an AI says?</span></a></li>
+<nav><a href="./">Build your own AI</a><span>Free and open source</span></nav>
+<div class="home">
+  <canvas id="tower" role="img" aria-label="Lights rise above a quantum chip, one for each sensor that saw a change"></canvas>
+  <div>
+    <h1>Your first neural network reads a quantum computer.</h1>
+    <p>These lights are real measurements of Google's quantum chip. Train a network on the chip's data in your browser and beat the standard algorithm. It takes seconds and you install nothing.</p>
+    <a class="go" href="train.html">Train it now</a>
+  </div>
+</div>
+<main class="path" id="path">
+  <h2>You can code. Now learn to build AI.</h2>
+  <ol>
+    <li><b>1</b><a href="train.html">Train a network</a><span>Know what loss, gradients and hidden layers do. Prove that a model is good.</span></li>
+    <li><b>2</b><a href="debug.html">Fix four broken ones</a><span>Read the curves and name the cause: learning rate, overfitting or a leaked answer.</span></li>
+    <li class="soon"><b>3</b><strong>Build a GPT</strong><span>Coming next. Tokens, attention and why a language model makes things up.</span></li>
+    <li class="soon"><b>4</b><strong>Run a model fast</strong><span>Sampling, the KV cache, rounded weights and what fits in your memory.</span></li>
+    <li class="soon"><b>5</b><strong>Prompt it and measure it</strong><span>Test prompts like code, with a score on cases that you kept back.</span></li>
+    <li class="soon"><b>6</b><strong>Fine-tune and serve your own</strong><span>Teach an open model your work on your laptop and call it from your app.</span></li>
   </ol>
-  <a class="quiet" href="game.html">Play today's ten: real or AI?</a>
-  <a class="quiet" href="museum.html">Your collection and certificate</a>
-</section></main>
-<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+</main>
+<section class="path">
+  <h2>Five minutes and no code?</h2>
+  <p><a href="lesson-1.html">Which dinosaur are you?</a> An AI learns in your browser and invents one from your name. Or play <a href="game.html">today's ten: real or AI?</a></p>
+</section>
+<footer class="path made">
+  <img src="img/frugl.svg" alt="The frugl logo">
+  <p>Built with <a href="https://github.com/ambujone/frugl">frugl</a>, the open source language and compiler that trains every network in this course, in your browser and on your laptop.</p>
+  <p class="small">Measurements: Google Quantum AI, <a href="https://doi.org/10.5281/zenodo.6804040">Data for “Suppressing quantum errors by scaling a surface code logical qubit”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This is not a Google project.</p>
+</footer>
+<script src="train/tower.js"></script>
 </body>
 </html>
