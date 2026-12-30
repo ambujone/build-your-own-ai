@@ -5,7 +5,7 @@
 importScripts("dino-mind.js");
 const LUCK = 4, WAIT = 420, FRAME = 380;
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const get = async (f) => { const r = await fetch("frugl/" + f); if (!r.ok) throw new Error(f + ": HTTP status " + r.status); return r; };
+const get = async (f) => { const r = await fetch("../frugl/" + f); if (!r.ok) throw new Error(f + ": HTTP status " + r.status); return r; };
 let ai, blank, ended = false;
 const ready = (async () => {
   const list = get("dinosaurs.txt").then((r) => r.text());
