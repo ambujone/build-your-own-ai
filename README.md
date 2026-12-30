@@ -12,7 +12,7 @@
 
 <h3 align="center"><a href="https://ambujone.github.io/build-your-own-ai/train.html">Start lesson 1</a></h3>
 
-<p align="center">Free. Lessons 1 and 2 are open. No account and nothing to install.</p>
+<p align="center">Free. Lessons 1 to 3 are open. No account and nothing to install.</p>
 
 ## You can code. Now learn to build AI.
 
@@ -20,7 +20,7 @@
 |---|---|---|---|
 | 1 | [**Train a network**](https://ambujone.github.io/build-your-own-ai/train.html) that beats the standard algorithm on a quantum chip | explain loss, gradients and hidden layers and prove that a model is good | your network's score on a card |
 | 2 | [**Fix four broken trainings**](https://ambujone.github.io/build-your-own-ai/debug.html). One is 100% right in the lab and 27% wrong on the real chip | read the curves and spot a bad learning rate, overfitting and a leaked answer | a checklist and a puzzle for your colleagues |
-| 3 | **Build a GPT** (coming next) | say what tokens and attention do and why a language model makes things up | a small GPT |
+| 3 | [**Build a GPT**](https://ambujone.github.io/build-your-own-ai/gpt.html). You write its three key lines and train it on your own `git log` | say what tokens, attention and the mask do and why a language model makes things up | a GPT that writes like your team and a puzzle |
 | 4 | **Run a model fast** (coming) | choose the sampling and work out what fits in your memory | an open model on your computer |
 | 5 | **Prompt it and measure it** (coming) | test prompts like code | a prompt with a score |
 | 6 | **Fine-tune and serve your own** (coming) | teach an open model your work and call it from your app | your own model |

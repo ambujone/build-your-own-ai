@@ -84,7 +84,7 @@ function next() {
 }
 function end(direction) { show("end", direction); Dock.set({ label: "Get your puzzle", act: () => puzzle() }); }
 function puzzle(direction) { show("puzzle", direction); Dock.set({ label: "What comes next", act: gpt, back: () => end(-1) }); }
-function gpt() { show("gpt"); Dock.set({ label: "Watch a tiny GPT learn", act: () => { location.href = "lesson-1.html"; }, back: () => puzzle(-1) }); }
+function gpt() { show("gpt"); Dock.set({ label: "Build a GPT", act: () => { location.href = "gpt.html"; }, back: () => puzzle(-1) }); }
 
 // --- The puzzle to share ---
 const ADDRESS = "ambujone.github.io/build-your-own-ai/debug.html";

@@ -29,6 +29,18 @@ pre { padding: 18px; overflow: auto; background: var(--card); border: 1px solid 
 footer { display: grid; gap: 10px; padding: 40px 0 56px; }
 .causes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .yours { color: var(--yours); } .known { color: var(--known); } a.go { display: inline-block; padding: 12px 24px; border-radius: 12px; font-weight: 650; text-decoration: none; color: #16100c; }
+/* Lesson 3: code with one line to fill in, pieces of text and what the GPT writes. */
+.code { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 16px; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font: 14px/1.7 var(--mono); color: #8b8b96; white-space: pre; } .code span { overflow: hidden; text-overflow: ellipsis; } .code label { display: flex; flex-wrap: wrap; align-items: center; color: var(--fg); } .code input { width: 12.5em; max-width: 100%; margin: 2px; padding: 5px 8px; font: 600 16px var(--mono); color: #ffc9a8; background: var(--bg); border: 1px solid var(--yours); border-radius: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips button { min-height: 44px; padding: 6px 14px; font: 600 15px var(--mono); }
+.says { padding: 12px 14px; overflow: auto; font: 13px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; } .says.bad { border-color: #b4545a; color: #ffb4b4; }
+.field { width: 100%; padding: 12px 14px; font: 16px/1.4 var(--mono); color: var(--fg); background: var(--card); border: 1px solid var(--edge); border-radius: 12px; } textarea.field { height: 130px; resize: none; }
+.pieces { display: flex; flex-wrap: wrap; gap: 6px 4px; min-height: 58px; align-content: start; } .pieces span { padding: 3px 7px; border-radius: 7px; background: #1d3d66; font: 600 16px/1.3 var(--mono); white-space: pre; } .pieces span:nth-child(even) { background: #6d2f0e; } .pieces small { display: block; font-size: 11px; font-weight: 400; color: #c9c9d0; }
+.wrote { display: grid; gap: 7px; min-height: 84px; padding: 0; list-style: none; font: 14px/1.45 var(--mono); color: #c9c9d0; overflow-wrap: anywhere; align-content: start; } .wrote li:first-child { color: #ffc9a8; } .wrote .empty { color: #8b8b96; }
+.loss { display: block; width: 100%; height: clamp(120px, 24svh, 230px); }
+.choose { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .choose [aria-pressed=true] { border-color: var(--yours); color: #ffc9a8; box-shadow: inset 0 0 0 1px var(--yours); }
+.causes.one-row { grid-template-columns: 1fr; }
+.top { display: grid; gap: 6px; } .top button { position: relative; display: flex; justify-content: space-between; min-height: 40px; padding: 6px 14px; overflow: hidden; font: 600 15px var(--mono); white-space: pre; border-color: var(--line); } .top button::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: #6d2f0e; } .top button > * { position: relative; }
+.lines button { font: 500 15px/1.4 var(--mono); overflow-wrap: anywhere; }
 /* A lesson: one screen at a time between the steps at the top and the bar at the bottom. */
 .lesson { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; overflow: hidden; }
 .lesson nav { position: static; width: 100%; align-items: center; padding: 14px 32px; } .lesson nav a, .lesson nav span { flex: 1; } .lesson nav span { text-align: right; }
@@ -49,7 +61,7 @@ footer { display: grid; gap: 10px; padding: 40px 0 56px; }
   .lesson h1 { font-size: 27px; } .lesson h2 { font-size: 24px; } .steps { gap: 10px; }
   .dock > div { min-height: 70px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); } #main, #hint { flex: 1; } #main { padding: 8px 12px; font-size: 17px; }
   .bits { gap: 5px; } .bits div { grid-template-columns: 48px repeat(8, minmax(0, 1fr)); gap: 4px; } .bits button { min-height: 34px; } .meter { margin-top: 6px; }
-  .ladder { gap: 5px; font-size: 14px; } .ladder div { grid-template-columns: 9.6em minmax(0, 1fr) 3.6em; } .ladder s { height: 16px; } .causes { gap: 8px; } .causes button { padding: 8px 12px; font-size: 15px; line-height: 1.25; } pre { padding: 12px; font-size: 12px; }
+  .ladder { gap: 5px; font-size: 14px; } .ladder div { grid-template-columns: 9.6em minmax(0, 1fr) 3.6em; } .ladder s { height: 16px; } .code { padding: 10px 12px; font-size: 12.5px; } .question button { padding: 8px 14px; } .lines button { font-size: 14px; } .wrote { font-size: 13px; } .top { gap: 4px; } .causes { gap: 8px; } .causes button { padding: 8px 12px; font-size: 15px; line-height: 1.25; } pre { padding: 12px; font-size: 12px; }
 }
 @media (max-width: 900px) and (min-height: 780px) { .lesson main.chip { grid-template-rows: 42% minmax(0, 1fr); } }
 @media (max-width: 900px) and (max-height: 600px) { .lesson main.chip { grid-template-rows: 21% minmax(0, 1fr); } .chip .text section { gap: 8px; } }
