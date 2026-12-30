@@ -32,6 +32,7 @@ node tests/kind.js    # the caring answer to sad messages
 node tests/dino.js    # lesson 1 invents dinosaurs for 100 names
 node tests/life.js    # lesson 2 makes things up and learns to admit it
 node tests/sides.js   # lesson 3 trains two AIs with opposite opinions
+node tests/decoder.js # the engineers' lessons: beat matching and break in four ways
 ```
 
 The first two take a second. The others train real AIs and take less than a minute each on a laptop.
@@ -41,6 +42,7 @@ The first two take a second. The others train real AIs and take less than a minu
 | Folder | What is in it |
 |---|---|
 | `docs/*.html` | the pages, each at its own address |
+| `docs/train` | the course for engineers. `train.html` is lesson 1 and `debug.html` is lesson 2 |
 | `docs/lesson-1` | the dinosaurs. `dino.html` is the page that a friend gets |
 | `docs/lesson-2` | the made-up life. `life.html` is the page that a friend gets |
 | `docs/lesson-3` | the two opinions. `verdict.html` is the page that a friend gets |
