@@ -8,7 +8,7 @@
 <meta name="description" content="Train a neural network on a real quantum chip's data in seconds. Then find out why four others fail. A free course for people who code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ambujone.github.io/build-your-own-ai/">
-<meta property="og:title" content="Learn to build AI. Start with a quantum computer.">
+<meta property="og:title" content="Build an AI that you own">
 <meta property="og:description" content="A free hands-on course for people who code. Train your first network in your browser in seconds.">
 <meta property="og:image" content="https://ambujone.github.io/build-your-own-ai/img/train.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -26,10 +26,18 @@
   <canvas id="tower" role="img" aria-label="Lights rise above a quantum chip, one for each sensor that saw a change"></canvas>
   <div>
     <p class="tag">A free hands-on course for people who code</p>
-    <h1>Learn to build AI. Start with a quantum computer.</h1>
-    <p>In lesson 1 you train a neural network on real data from Google's quantum chip and beat the standard algorithm. From there you work your way to an AI of your own that runs on your laptop.</p>
+    <h1>Build an AI that you own.</h1>
+    <p>You start with a network that reads a real quantum chip in your browser. You end with an open model that you fine-tuned on your laptop and that your own app calls.</p>
     <a class="go" id="start" href="train.html">Start lesson 1</a>
-    <p class="small" id="so-far">Runs in your browser. No account, no GPU and nothing to install.</p>
+    <p class="small" id="so-far">Lessons 1 and 2 are open. No account, no GPU and nothing to install.</p>
+    <ol class="have" aria-label="What you have after each of the six lessons">
+      <li><a href="train.html"><b>1</b>A network that beats the standard algorithm</a></li>
+      <li><a href="debug.html"><b>2</b>Four broken trainings that you fixed</a></li>
+      <li><b>3</b>A GPT that you built<i>coming next</i></li>
+      <li><b>4</b>A model that fits your memory<i>coming</i></li>
+      <li><b>5</b>A prompt with a score<i>coming</i></li>
+      <li><b>6</b>Your own fine-tuned model<i>coming</i></li>
+    </ol>
   </div>
 </div>
 <main>
@@ -62,24 +70,30 @@
   <ol class="lessons">
     <li id="one"><div><p class="tag">Lesson 1</p><h3><a href="train.html">Train a network that reads a quantum chip</a></h3>
       <p>Guess first. Then let four networks try, from 50 to 11,586 weights. Open a sealed test to see if yours beats the standard algorithm.</p>
-      <p class="learn">Loss, gradients, hidden layers, baselines, held-out tests</p></div>
+      <p class="learn">Loss, gradients, hidden layers, baselines, held-out tests</p>
+      <p><b>You keep:</b> your network's score on a card to share</p></div>
       <p class="number"><b>8.6%</b> wrong. The standard algorithm has 9.03%.</p></li>
     <li id="two"><div><p class="tag">Lesson 2</p><h3><a href="debug.html">Find out why four trainings went wrong</a></h3>
       <p>Run each one, read the curves, name the cause and fix it. They fail for real in your browser.</p>
-      <p class="learn">Learning rate, overfitting, leaked answers</p></div>
+      <p class="learn">Learning rate, overfitting, leaked answers</p>
+      <p><b>You keep:</b> a four-step checklist and a puzzle for your colleagues</p></div>
       <p class="number"><b>100%</b> right in the lab and 27% wrong on the real chip. You find out why.</p></li>
     <li class="soon"><div><p class="tag">Lesson 3, coming next</p><h3>Build a GPT</h3>
       <p>The same training loop learns to write. Look inside while it picks the next piece of text.</p>
-      <p class="learn">Tokens, attention, why language models make things up</p></div></li>
+      <p class="learn">Tokens, attention, why language models make things up</p>
+      <p><b>You keep:</b> a small GPT and its program</p></div></li>
     <li class="soon"><div><p class="tag">Lesson 4, coming</p><h3>Run a model fast</h3>
       <p>Take an open model, make it fit on your computer and see where the time of each word goes.</p>
-      <p class="learn">Sampling, KV cache, rounded weights, memory</p></div></li>
+      <p class="learn">Sampling, KV cache, rounded weights, memory</p>
+      <p><b>You keep:</b> an open model that runs on your computer</p></div></li>
     <li class="soon"><div><p class="tag">Lesson 5, coming</p><h3>Prompt it and measure it</h3>
       <p>Write prompts, score them on cases that you kept back and find out when a prompt is not enough.</p>
-      <p class="learn">Examples in the prompt, fixed output, prompt tests</p></div></li>
+      <p class="learn">Examples in the prompt, fixed output, prompt tests</p>
+      <p><b>You keep:</b> a prompt with a test that you can run again</p></div></li>
     <li class="soon"><div><p class="tag">Lesson 6, coming</p><h3>Fine-tune and serve your own</h3>
       <p>Teach a small open model to sort requests on your laptop. Then your app calls it like any AI API and no bill comes.</p>
-      <p class="learn">LoRA, before and after, serving</p></div>
+      <p class="learn">LoRA, before and after, serving</p>
+      <p><b>You keep:</b> your own model with its score before and after</p></div>
       <p class="number"><b>0 to 275</b> of 300 new requests right after a minute of training in our run on a MacBook Air.</p></li>
   </ol>
 </section>
