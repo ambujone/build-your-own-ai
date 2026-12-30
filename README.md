@@ -1,6 +1,6 @@
 # Build your own AI
 
-[![Which dinosaur are you? An AI invents one from your name](dino.jpg)](https://ambujone.github.io/build-your-own-ai/lesson-1.html)
+[![Which dinosaur are you? An AI invents one from your name](docs/dino.jpg)](https://ambujone.github.io/build-your-own-ai/lesson-1.html)
 
 Type your name and watch an AI learn to invent your dinosaur. It trains in your browser in seconds. No account, no install and no code.
 
@@ -18,7 +18,7 @@ Type your name and watch an AI learn to invent your dinosaur. It trains in your 
 
 Finish all three and take the test. Your certificate shows your grade and the creature that your AI invented.
 
-<img src="certificate.jpg" width="560" alt="A certificate for Nora with the grade A+ and a horned dinosaur made of points of light">
+<img src="docs/certificate.jpg" width="560" alt="A certificate for Nora with the grade A+ and a horned dinosaur made of points of light">
 
 ## Can you beat a coin toss?
 
@@ -26,13 +26,13 @@ You get [ten names each day](https://ambujone.github.io/build-your-own-ai/game.h
 
 ## Look inside
 
-The AIs run in the page and what you type stays in your browser until you share it. Each one is a short program in [frugl](https://github.com/ambujone/frugl), a free and open source programming language and compiler for training language models. Read the one that [invents your dinosaur](frugl/names.frugl).
+The AIs run in the page and what you type stays in your browser until you share it. Each one is a short program in [frugl](https://github.com/ambujone/frugl), a free and open source programming language and compiler for training language models. Read the one that [invents your dinosaur](docs/frugl/names.frugl).
 
 Run the course on your own computer:
 
 ```
 git clone https://github.com/ambujone/build-your-own-ai
-cd build-your-own-ai
+cd build-your-own-ai/docs
 python3 -m http.server
 ```
 
