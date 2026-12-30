@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Four trainings went wrong. Can you find out why?</title>
+<meta name="description" content="Run four broken trainings in your browser, read the curves, name the cause and fix it. Learn to debug a neural network.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ambujone.github.io/build-your-own-ai/debug.html">
+<meta property="og:title" content="Four trainings went wrong. Can you find out why?">
+<meta property="og:description" content="Read the curves, name the cause and fix it. One of them scores 100% and is the most dangerous.">
+<meta property="og:image" content="https://ambujone.github.io/build-your-own-ai/img/train.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="train/train.css">
+</head>
+<body>
+<nav><a href="./">Build your own AI</a><span>Lesson 2: debugging</span></nav>
+<main class="one">
+<section id="intro">
+  <h1>Four trainings went wrong. Find out why.</h1>
+  <p>Broken code crashes. A broken training runs to the end and gives you a model. Each of these is the network from lesson 1 with one thing wrong. Nothing here is staged: it trains in your browser and fails for real.</p>
+</section>
+<section id="case" tabindex="-1">
+  <p id="count" class="small"></p>
+  <h2 id="title"></h2>
+  <p id="story"></p>
+  <button id="run" class="go">Run it</button>
+  <figure id="chart" hidden><canvas id="curve" role="img" aria-label="Wrong answers while the network trains"></canvas>
+    <figcaption class="small"><span class="yours">Orange</span>: wrong on runs that it never learned from. <span class="known">Blue</span>: wrong on the runs that it learned from.</figcaption></figure>
+  <p id="state" class="told" aria-live="polite"></p>
+  <div id="causes" class="causes" hidden></div>
+  <p id="because" class="told" aria-live="polite" hidden></p>
+  <div class="row"><button id="fix" class="go" hidden>Fix it and run again</button><button id="next" class="go" hidden>Next case</button></div>
+</section>
+<section id="end" hidden>
+  <h2 id="score" tabindex="-1"></h2>
+  <p>Keep this order for your own trainings:</p>
+  <ol class="steps">
+    <li><b>Stuck at the constant answer from the start?</b> The learning rate is too high. Divide it by 10.</li>
+    <li><b>The loss falls and falls and is still high?</b> It is too low. Multiply it by 10.</li>
+    <li><b>Great on its own examples and bad on new ones?</b> Get more data, take a smaller model or stop earlier.</li>
+    <li><b>Too good to be true?</b> It is. Look for the answer among the inputs.</li>
+  </ol>
+  <a class="go" href="./#path">See what comes next</a>
+</section>
+<footer>
+  <p class="small">Measurements: Google Quantum AI, <a href="https://doi.org/10.5281/zenodo.6804040">Data for “Suppressing quantum errors by scaling a surface code logical qubit”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This is not a Google project.</p>
+  <p class="small">Built with <a href="https://github.com/ambujone/frugl">frugl</a></p>
+</footer>
+</main>
+<noscript>This lesson needs JavaScript because the networks train in your browser.</noscript>
+<script src="train/page.js"></script>
+<script src="train/debug.js"></script>
+</body>
+</html>
