@@ -12,7 +12,7 @@ const CASES = [
   { title: "100% right on new data too", story: "Everybody wants to ship it today.", bad: { ...GOOD, leak: true, steps: 2400 }, cause: 3,
     why: "A script wrote the result into the last sensor. It is there in every file that you have and missing on the real chip. A refund date in fraud data leaks in the same way." },
 ];
-let at = 0, first = 0, tried = 0, lines = [], base = null;
+let at = 0, first = 0, tried = 0, lines = [], base = null, leaked = null;
 
 function plot() {
   const c = $("curve"), g = c.getContext("2d"), w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
@@ -56,7 +56,7 @@ async function name(i, button) {
   if (tried === 1) first++;
   button.classList.add("right"); for (const b of $("causes").children) b.disabled = true;
   $("because").textContent = c.why;
-  if (c.bad.leak) { const r = await call("test"); $("because").textContent = `${c.why} On ${many(r.of)} runs of the real chip it is ${percent(r.yours / r.of, 0)} wrong.`; }
+  if (c.bad.leak) { const r = await call("test"); leaked = { points: lines[0].points, real: r.yours / r.of }; $("because").textContent = `${c.why} On ${many(r.of)} runs of the real chip it is ${percent(r.yours / r.of, 0)} wrong.`; }
   $("fix").hidden = $("fix").disabled = false; $("fix").focus({ preventScroll: true });
 }
 $("fix").addEventListener("click", async () => {
@@ -67,5 +67,24 @@ $("next").addEventListener("click", () => {
   if (++at < CASES.length) { open(); $("case").focus({ preventScroll: true }); $("case").scrollIntoView(); return; }
   keep("debug", first);
   $("case").hidden = $("intro").hidden = true; $("end").hidden = false; $("score").textContent = `You found ${first} of 4 at the first look.`; $("score").focus(); scrollTo(0, 0);
+});
+// --- The puzzle to share ---
+const ADDRESS = "ambujone.github.io/build-your-own-ai/debug.html";
+$("copy").addEventListener("click", async () => {
+  const text = `This model is 100% right on new data in the lab and ${percent(leaked.real, 0)} wrong on the real chip. Can you see why? Run it yourself: https://${ADDRESS}`;
+  try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste it where your colleagues are."; } catch { $("copied").textContent = text; }
+});
+$("card").addEventListener("click", () => {
+  const c = make("canvas", { width: 1200, height: 628 }), g = c.getContext("2d"), say = (text, x, y, size, color = "#f4f4f5", weight = 750) => { g.font = `${weight} ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`; g.fillStyle = color; g.fillText(text, x, y); };
+  g.fillStyle = "#0b0b0e"; g.fillRect(0, 0, 1200, 628);
+  say("100% right on new data in the lab.", 56, 100, 46); say(`${percent(leaked.real, 0)} wrong on the real chip.`, 56, 158, 46, "#f47230"); say("Can you see why?", 56, 216, 46);
+  const x = (p) => 110 + p * 780, y = (v) => 520 - v / 0.3 * 230;
+  for (const v of [0, 0.1, 0.2, 0.3]) { g.strokeStyle = "#2e2e34"; g.beginPath(); g.moveTo(110, y(v)); g.lineTo(1140, y(v)); g.stroke(); say(`${Math.round(v * 100)}%`, 56, y(v) + 6, 18, "#a9a9b0", 500); }
+  g.strokeStyle = "#f47230"; g.lineWidth = 4; g.beginPath(); leaked.points.forEach((p, i) => i ? g.lineTo(x(p[0]), y(p[1])) : g.moveTo(x(p[0]), y(p[1]))); g.stroke();
+  say("wrong answers while it trains", 520, y(0) - 14, 20, "#a9a9b0", 500);
+  g.setLineDash([6, 6]); g.beginPath(); g.moveTo(x(1), y(0)); g.lineTo(1040, y(leaked.real)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = "#f47230"; g.beginPath(); g.arc(1040, y(leaked.real), 11, 0, 7); g.fill(); say("real chip", 1060, y(leaked.real) + 7, 20, "#f4f4f5", 600);
+  say(`Run it yourself: ${ADDRESS}`, 56, 590, 24, "#f4f4f5", 600);
+  c.toBlob((blob) => { const url = URL.createObjectURL(blob); make("a", { href: url, download: "why-does-it-fail.png" }).click(); setTimeout(() => URL.revokeObjectURL(url), 10000); });
 });
 open();
