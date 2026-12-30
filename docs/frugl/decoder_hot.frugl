@@ -1,0 +1,42 @@
+// Reads 24 sensor bits from a quantum chip and says if the stored bit flipped.
+const BATCH = 256;             // runs that it learns from in one step
+const SENSORS = 24;            // 1 is a sensor that saw a change
+const H1 = 128;                // neurons in this layer
+const H2 = 64;                 // neurons in this layer
+
+model Decoder {
+  param w1:   f32[H1, SENSORS] = normal(sqrt(2.0 / SENSORS));
+  param b1:   f32[H1]          = zeros;
+  param w2:   f32[H2, H1]      = normal(sqrt(2.0 / H1));
+  param b2:   f32[H2]          = zeros;
+  param out:  f32[2, H2]       = zeros;
+  param bias: f32[2]           = zeros;
+}
+
+fn relu[..S](x: f32[..S]) -> f32[..S] { return max(x, 0.0); }
+
+// Two scores for each run: still right and flipped.
+fn forward(m: Decoder, seen: i32[BATCH, SENSORS]) -> f32[BATCH, 2] {
+  let x = 2.0 * (seen as f32) - 0.3;
+  let h = relu(x @ m.w1.T + m.b1);
+  let h = relu(h @ m.w2.T + m.b2);
+  return h @ m.out.T + m.bias;
+}
+
+optimizer Adam(lr: f32) {
+  state m = zeros;
+  state v = zeros;
+  step(p, g, t) {              // p: the weights, g: their gradient, t: the step
+    m = 0.9 * m + 0.1 * g;
+    v = 0.999 * v + 0.001 * g * g;
+    p = p - lr * (m / (1.0 - 0.9 ** t)) / (sqrt(v / (1.0 - 0.999 ** t)) + 1e-8);
+  }
+}
+
+train decoder {
+  model     Decoder;
+  data      train = tokens("runs.txt", BATCH, SENSORS);
+  loss      mean(cross_entropy(forward(model, batch.idx), batch.tgt[:, SENSORS - 1]));
+  optimizer Adam(lr = 0.3);
+  steps     6000;
+}
