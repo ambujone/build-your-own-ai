@@ -11,7 +11,7 @@ importScripts("life-mind.js");
 const SLOW = 14, WAIT = 90, FRAME = 60, STEPS = 14, TRIES = 3, HOLD = 40, CALM = 80;
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const ready = (async () => {
-  const get = async (f) => { const r = await fetch("frugl/" + f); if (!r.ok) throw new Error(f + ": HTTP status " + r.status); return r.arrayBuffer(); };
+  const get = async (f) => { const r = await fetch("../frugl/" + f); if (!r.ok) throw new Error(f + ": HTTP status " + r.status); return r.arrayBuffer(); };
   let code = await get("look-fast.wasm");
   if (!WebAssembly.validate(code)) code = await get("look.wasm");
   return Life.open(code);
