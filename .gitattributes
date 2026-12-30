@@ -1,0 +1,6 @@
+# Every checkout gets the same bytes.
+* text=auto eol=lf
+*.wasm binary
+
+# GitHub does not know frugl yet and Rust's colours fit it best.
+*.frugl linguist-language=Rust linguist-detectable=false
