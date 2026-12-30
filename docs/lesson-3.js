@@ -68,7 +68,7 @@
   enter.face = () => { $("#new").hidden = !!dare; at("face", ".note").hidden = true; title(); face(); };
   at("face", "form").onsubmit = async (e) => {
     e.preventDefault();
-    const field = $("#who"), note = at("face", ".note"), text = Mind.tidy(field.value || field.placeholder).replace(/^who\s+/i, "").replace(/[?!.,]+/g, "").trim(), care = Course.kind("who " + text), bad = Sides.wrong(text);
+    const field = $("#who"), note = at("face", ".note"), text = Words.tidy(field.value || field.placeholder).replace(/^who\s+/i, "").replace(/[?!.,]+/g, "").trim(), care = Course.kind("who " + text), bad = Sides.wrong(text);
     note.hidden = !(care || bad); note.textContent = care ? care.text : bad; note.classList.toggle("wrong", !!bad && !care); field.setAttribute("aria-invalid", !!bad);
     if (care?.link) note.append(" ", make("a", { href: care.link, target: "_blank", rel: "noopener", textContent: "Find a free helpline in your country" }));
     if (care || bad) return;
@@ -130,7 +130,7 @@
   };
   $("#again").onclick = () => { dare = null; light.one(0.5, 0.5); go("tell"); };
   // The collection of the reader keeps the reason, such as "Cats are braver than a sad judge". It has at most 40 letters.
-  enter.end = () => { Course.finish(3); Reward.finish(3, `${nice(best.side)} are ${best.reason}`); Course.code($("#code"), /m\.guess\.T|^ *loss/).catch(() => {}); };
+  enter.end = () => { Reward.finish(3, `${nice(best.side)} are ${best.reason}`); Course.code($("#code"), /m\.guess\.T|^ *loss/).catch(() => {}); };
 
   // The animals step aside for screens with much text.
   for (const x of $$("[data-screen]")) { const s = x.dataset.screen, was = enter[s]; enter[s] = (box) => { here = s; stage.hidden = ["show", "end"].includes(s); stage.classList.toggle("mid", s === "face"); stage.classList.toggle("low", ["feed", "mix", "decide"].includes(s)); was?.(box); }; }
