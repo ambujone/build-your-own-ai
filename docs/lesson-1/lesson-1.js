@@ -2,7 +2,7 @@
 "use strict";
 {
   const { $, $$, make, go, enter, broke } = Course, stage = $(".stage"), light = Light.on(stage), calm = Course.calm();
-  const worker = new Worker("dino-worker.js"), waits = new Map();
+  const worker = new Worker("lesson-1/dino-worker.js"), waits = new Map();
   let jobs = 0, begun = "", names = [], mine = "", own = "", ready = false, theirs = false;
   worker.onmessage = ({ data: m }) => { const w = waits.get(m.job); if (!w) return; if (m.frame) return w.frame(m.frame); waits.delete(m.job); if (m.error) w.no(new Error(m.error)); else w.ok(m); };
   worker.onerror = () => broke(new Error("The program did not load."));
