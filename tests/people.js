@@ -1,0 +1,23 @@
+// Twenty different readers: odd names, long ones and other alphabets.
+module.exports = [
+  { name: "Nora" },
+  { name: "Sam" },
+  { name: "Mary-Jane O'Neill" },
+  { name: "Zoë" },
+  { name: "李小龙" },
+  { name: "Дмитрий" },
+  { name: "فاطمة" },
+  { name: "प्रिया" },
+  { name: "Rain" },
+  { name: "Will" },
+  { name: "Joy Love" },
+  { name: "Krzysztof Brzęczyszczykiewicz" },
+  { name: "J" },
+  { name: "Hello" },
+  { name: "Pizza" },
+  { name: "Ngọc Ánh" },
+  { name: "Þórbjörg" },
+  { name: "ゆき" },
+  { name: "Grandpa Joe" },
+  { name: "Ελένη" },
+];
