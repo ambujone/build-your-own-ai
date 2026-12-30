@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ask an AI who you are | Lesson 2</title>
+<meta name="description" content="Type a name. An AI that never heard of you makes up a life for you. Then make it admit that it does not know. No account and no code.">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="dino.css">
+<link rel="stylesheet" href="life.css">
+</head>
+<body>
+<header><a href="./">Lesson 2</a><div id="way" aria-hidden="true"><i></i></div></header>
+<canvas class="stage life" aria-hidden="true"></canvas>
+<main>
+
+<section class="has" data-screen="tell">
+  <h1 tabindex="-1">Ask an AI who you are.</h1>
+  <form class="has" id="tell" novalidate>
+    <input class="who" id="name" maxlength="200" aria-label="Your name" placeholder="Your name" autocomplete="off" spellcheck="false" enterkeyhint="go" dir="auto">
+    <button class="go">Ask it</button>
+    <p class="note" role="status">Your name stays in this browser until you send it to somebody.</p>
+  </form>
+</section>
+
+<section class="has" data-screen="learn" hidden>
+  <p tabindex="-1" data-name>It practises on 24 made-up people. Not on {name}.</p>
+  <div class="says board" aria-hidden="true"></div>
+  <p class="gray round"></p>
+</section>
+
+<section class="has" data-screen="told" hidden>
+  <h2 class="claim made" tabindex="-1"></h2>
+  <p>Nobody told it this.</p>
+  <button class="go" data-go="mix">Make it admit that</button>
+  <button class="quiet" id="another">Tell another life</button>
+  <p class="gray round" id="count"></p>
+</section>
+
+<section class="has" data-screen="mix" hidden>
+  <h2 class="claim" tabindex="-1">Change what it reads.</h2>
+  <div class="says board" aria-hidden="true"></div>
+  <div class="mix"><input type="range" id="share" min="0" max="5" step="1" value="0" aria-describedby="found"><label for="share">In <b id="of">0</b> of 10 questions the answer is “Nobody told me”</label></div>
+  <p class="found" id="found" role="status"></p>
+  <button class="go" id="mixed" data-go="fact" hidden>Go on</button>
+</section>
+
+<section class="has" data-screen="fact" hidden>
+  <h2 class="claim" tabindex="-1">Now give it the fact.</h2>
+  <form class="tellit" id="tellit" novalidate>
+    <div class="sentence"><label for="home" data-name>{name} lives in</label><input id="home" maxlength="200" placeholder="Bergen" autocomplete="off" spellcheck="false" enterkeyhint="send" dir="auto"></div>
+    <button class="go">Send it</button>
+    <p class="note" role="status"></p>
+  </form>
+  <div class="talk log" role="log" hidden></div>
+  <p id="read" hidden></p>
+  <button class="go" id="pet" hidden>Ask about the pet</button>
+  <button class="go" id="read-on" data-go="use" hidden>Go on</button>
+</section>
+
+<section data-screen="use" id="use" hidden>
+  <h2 tabindex="-1">You want to move out. How early must you tell your landlord? What do you send a chat AI?</h2>
+  <div class="answers">
+    <button data-why="It has not seen your contract. It may guess and sound just as sure.">The question and “Be exact. Do not make things up.”</button>
+    <button data-why="Close. If the contract does not say it, the AI may guess.">The contract, the question and “Be exact. Keep it short.”</button>
+    <button data-right data-why="Yes. It has the facts and a way to say no. Then read that line yourself.">The contract, the question and “If it is not in there, say so.”</button>
+  </div>
+  <p class="why" role="status"></p>
+  <button class="go" data-go="send" hidden>Go on</button>
+</section>
+
+<section class="has" data-screen="send" hidden>
+  <h2 class="claim made" tabindex="-1"></h2>
+  <form class="has" id="meet" novalidate>
+    <input class="who" id="friend" maxlength="200" aria-label="Name of a friend" placeholder="Name of a friend" autocomplete="off" spellcheck="false" enterkeyhint="go" dir="auto">
+    <button class="go">Who is it?</button>
+    <p class="note" role="status"></p>
+  </form>
+  <button class="go" id="copy" hidden></button>
+  <p class="note" id="sent" role="status" hidden></p>
+  <div class="row"><button class="quiet" id="other" hidden>Another friend</button><button class="quiet" id="save" hidden>Save the picture</button><button class="quiet" data-go="end">Finish</button></div>
+</section>
+
+<section data-screen="end" hidden>
+  <h2 tabindex="-1">Give it facts. Allow “not there”.</h2>
+  <p>That is your habit from this lesson. Paste the letter, the list or the page into the chat. Then add this:</p>
+  <p class="line" id="line">Answer from this text. If the answer is not in there, say so.</p>
+  <button class="go" id="keep">Copy this sentence</button>
+  <p class="note" role="status"></p>
+  <p>Your AI answered because each question it had read had an answer. Large chat AIs learn from far more and people also train them to say when they do not know. They still make things up. <a href="https://openai.com/index/why-language-models-hallucinate/">Researchers at OpenAI</a> say that one reason is how AIs are tested: a lucky guess scores and “I do not know” does not.</p>
+  <p>The sentence helps and it is no promise. Check what matters in the text itself.</p>
+  <a class="go" id="next" href="lesson-3.html">Next: feed it an opinion</a>
+  <button class="quiet" id="again">Ask about somebody else</button>
+  <p class="gray">Do you want a bigger AI? <a href="https://github.com/ambujone/frugl">frugl</a> is a free and open source program that trains one on your own computer.</p>
+  <details><summary>Look at the code</summary>
+    <p>This program is the core of your AI. The gold lines are the lesson: the guess and how wrong it was. No line asks if an answer is true. Its text and its number of steps are for your own computer. This page uses its own. <a href="life-mind.js">Another file</a> makes up the 24 people and holds what the AI practises. It has six homes, six jobs and six pets to choose from. Each name that it never saw begins with the same sign, “new name”. That sign is what learns to say that nobody told it. While you typed the fact it practised to read messages about other new names. If it fails its own test it goes back to the AI from before the slider and practises again. If that fails too, a new AI practises from the beginning and reads your message. The words from your message take a free place in its list.</p>
+    <p>While it learns the share of the points that has settled is the chance that it makes this part up.</p>
+    <pre id="code" tabindex="0"></pre>
+  </details>
+</section>
+
+<section id="broke" hidden><h2>Something went wrong with the AI.</h2><p>Please load the page again or try another browser.</p></section>
+<noscript><p>This lesson needs JavaScript because the AI learns in your browser.</p></noscript>
+</main>
+<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+<script src="mind.js"></script>
+<script src="course.js"></script>
+<script src="reward.js"></script>
+<script src="life-mind.js"></script>
+<script src="life-light.js"></script>
+<script src="lesson-2.js"></script>
+</body>
+</html>

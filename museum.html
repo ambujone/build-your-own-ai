@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Your collection</title>
+<meta name="description" content="The creatures you found, the lessons you finished and your certificate.">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="dino.css">
+<link rel="stylesheet" href="reward.css">
+</head>
+<body>
+<header><a href="./">Build your own AI</a><a href="museum.html" id="mine">Your collection</a></header>
+<main>
+<section>
+  <h1 tabindex="-1">Your collection.</h1>
+  <p id="count"></p>
+  <ul class="wall"></ul>
+  <a class="go" id="hunt" href="lesson-1.html">Find another</a>
+  <h2>Your certificate.</h2>
+  <ol class="list" id="todo"></ol>
+  <a class="go" id="cert" href="certificate.html" hidden>Get your certificate</a>
+  <p class="gray">All of this stays in this browser.</p>
+  <button class="quiet" id="forget">Delete all of this</button>
+</section>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+<script src="dino-light.js"></script>
+<script src="reward.js"></script>
+<script src="museum.js"></script>
+</body>
+</html>

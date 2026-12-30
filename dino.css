@@ -1,0 +1,17 @@
+/* Lesson 1: the creature stands above the words. */
+.stage { --shine: 0; background: radial-gradient(circle at 50% 52%, rgb(210 140 60 / var(--shine)), transparent 62%); display: block; width: calc(100% + 48px); margin: 0 -24px; height: clamp(210px, 36svh, 400px); -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+main:has(.stage) section { padding-top: 0; gap: 18px; } .has { text-align: center; }
+.has h1 { font-size: clamp(38px, 11vw, 64px); }
+.who { width: 100%; height: 64px; border: 0; border-bottom: 2px solid var(--gray); border-radius: 0; background: none; color: var(--gold); font: 500 34px/40px var(--serif); text-align: center; outline: none; } .who:focus { border-color: var(--gold); } .who::placeholder { color: #868c98; opacity: 1; } .who[aria-invalid=true] { border-color: #ffb4a2; }
+form.has { display: grid; gap: 14px; }
+.species { font: 500 34px/1.15 var(--serif); letter-spacing: -0.015em; color: var(--white); overflow-wrap: anywhere; min-height: 1.15em; } .species b { font-weight: 500; color: var(--gold); }
+.species.long { font-size: clamp(20px, 6.2vw, 34px); } .species.big { font-size: clamp(26px, 8.6vw, 56px); } .species.big.long { font-size: clamp(20px, 6.6vw, 46px); }
+.letters { display: grid; gap: 8px; } .letters button { position: relative; display: grid; grid-template-columns: 2.6em 1fr 3.4em; align-items: center; gap: 12px; min-height: 44px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--white); text-align: left; } .letters button { cursor: pointer; } .letters button:hover { border-color: var(--gold); }
+.letters span { font: 500 24px/30px var(--serif); } .letters i { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; } .letters i::before { content: ""; display: block; height: 100%; border-radius: 4px; background: var(--gold); transform-origin: 0 0; transform: scaleX(var(--p)); transition: transform 0.12s linear; } .letters em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--gray); }
+.letters .end { font: 500 16px/30px system-ui, sans-serif; }
+.letters button:disabled { cursor: default; } .letters button.on { border-color: var(--gold); }
+.pick:not(:empty) { min-height: 0; }
+.stage.low { height: clamp(150px, 27svh, 240px); }
+.go.plain { background: var(--panel); color: var(--white); border: 1px solid var(--line); } .go.plain:hover { border-color: var(--gray); }
+.made-up { display: grid; gap: 2px; } .made-up .species { font-size: 26px; } [data-screen=learn] .species { min-height: 1.3em; }
+@media (max-height: 700px) { .stage { height: 190px; } }

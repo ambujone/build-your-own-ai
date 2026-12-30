@@ -1,0 +1,18 @@
+/* Lesson 2: a life in light above the words. Blue is what the AI makes up. Gold is what the reader taught or told it. */
+:root { --moon: #a9c4ff; }
+.life ~ main section { padding-top: 0; gap: 14px; } .life[hidden] ~ main section { padding-top: 16px; gap: 20px; }
+.stage.life { height: clamp(210px, 42svh, 440px); } .stage.life.low { height: clamp(180px, 30svh, 320px); }
+.has .claim { font: 500 clamp(22px, 6.6vw, 34px)/1.22 var(--serif); letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; } .claim.made { display: block; } .claim b { font-weight: 500; color: var(--moon); }
+.says.board { height: auto; } .says { display: grid; gap: 6px; text-align: left; } .says div { position: relative; display: grid; grid-template-columns: 2.6em 1fr 4.6em; align-items: baseline; gap: 8px; padding-bottom: 5px; }
+.says span { color: var(--gray); font-size: 15px; } .says bdi { font: 500 21px/28px var(--serif); color: var(--moon); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .says em { font-style: normal; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; color: var(--gray); }
+.says i { position: absolute; inset: auto 0 0; height: 2px; background: var(--line); } .says i::before { content: ""; display: block; height: 100%; background: var(--moon); transform-origin: 0 0; transform: scaleX(var(--p)); transition: transform 0.12s linear; }
+.says .mine bdi { color: var(--gold); font-size: 18px; } .says .mine i::before { background: var(--gold); }
+.mix { display: grid; } .mix label { font-size: 16px; line-height: 24px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.found { min-height: 56px; } [data-screen=mix] { gap: 10px !important; } .round:empty { display: none; }
+.tellit { display: grid; gap: 12px; text-align: left; } .tellit .sentence { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; font-size: 24px; } .tellit .sentence label { max-width: 11em; } .tellit input { min-width: 0; }
+.talk { display: grid; gap: 10px; text-align: left; min-height: 104px; } .talk .me { justify-self: end; max-width: 92%; padding: 10px 16px; border-radius: 18px 18px 4px 18px; background: #232936; overflow-wrap: anywhere; } .talk .ai { font: 500 26px/34px var(--serif); overflow-wrap: anywhere; } .talk .told { color: var(--gold); }
+#use .answers button { min-height: 52px; padding: 11px 16px; } #use h2 { font-size: clamp(25px, 6.9vw, 38px); } #use .why { min-height: 0; }
+.line { padding: 16px 18px; border-left: 2px solid var(--gold); background: var(--panel); border-radius: 0 12px 12px 0; font: 500 21px/29px var(--serif); }
+@media (min-width: 1160px) { .stage.life { width: 1100px; margin: 0 -244px; } }
+@media (max-height: 700px) { .stage.life { height: 190px; } .stage.life.low { height: 160px; } }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; }

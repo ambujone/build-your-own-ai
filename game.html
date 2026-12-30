@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Real or AI?</title>
+<meta name="description" content="Ten dinosaur names. Some are real and some were made up by an AI. Can you tell?">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="dino.css">
+<link rel="stylesheet" href="reward.css">
+</head>
+<body>
+<header><a href="./">Build your own AI</a><a href="museum.html" id="mine">Your collection</a></header>
+<main>
+<canvas class="stage" aria-hidden="true"></canvas>
+<section class="has" data-screen="start">
+  <h1 tabindex="-1">Real or AI?</h1>
+  <p>Ten dinosaurs. Some are real. An AI made up the others. Can you tell?</p>
+  <button class="go" id="play">Play today's ten</button>
+  <p class="gray" id="dare"></p>
+  <p class="gray">Names and ages: <a href="https://paleobiodb.org/">Paleobiology Database</a></p>
+</section>
+<section class="has" data-screen="card" hidden>
+  <p class="squares" aria-hidden="true"></p>
+  <h2 class="species big" tabindex="-1"></h2>
+  <p id="verdict" role="status"></p>
+  <div class="two"><button class="go" data-say="real">Real</button><button class="go" data-say="ai">AI made it up</button></div>
+  <button class="go" id="on" hidden>Next</button>
+</section>
+<section class="has" data-screen="score" hidden>
+  <p class="gray" id="when"></p>
+  <h2 class="big" id="points" tabindex="-1"></h2>
+  <p class="squares" id="row"></p>
+  <p id="words"></p>
+  <button class="go" id="dareit">Dare a friend</button>
+  <p class="note" role="status"></p>
+  <button class="quiet" id="more">Play ten others</button>
+  <a class="quiet" href="lesson-1.html">Make the AI invent yours</a>
+</section>
+<section id="broke" hidden><h2>The names did not load.</h2><p>Please load the page again.</p></section>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+<script src="dino-light.js"></script>
+<script src="reward.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

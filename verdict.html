@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Cats or dogs? Ask an AI</title>
+<meta name="description" content="Pick four lines about cats or dogs for an AI and see what it says.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="sides.css">
+</head>
+<body>
+<header><a href="./">Build your own AI</a></header>
+<main>
+<canvas class="stage" aria-hidden="true"></canvas>
+<section class="has" data-screen="meet">
+  <p class="gray" id="asked"></p>
+  <h1 class="verdict" tabindex="-1">Cats or dogs?</h1>
+  <p id="how">Pick a side. One AI learns it and another learns the other side.</p>
+  <a class="go" href="lesson-3.html">Pick a side</a>
+</section>
+<noscript><p>This page needs JavaScript to draw the cat and the dog.</p></noscript>
+</main>
+<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+<script src="mind.js"></script>
+<script src="sides-mind.js"></script>
+<script src="sides-light.js"></script>
+<script src="verdict.js"></script>
+</body>
+</html>

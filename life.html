@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ask an AI who you are</title>
+<meta name="description" content="Type a name. An AI that never heard of you makes up a life for you. No account and no code.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="dino.css">
+<link rel="stylesheet" href="life.css">
+</head>
+<body>
+<header><a href="./">Build your own AI</a></header>
+<canvas class="stage life" aria-hidden="true"></canvas>
+<main>
+<section class="has" data-screen="meet">
+  <h1 class="claim" tabindex="-1">Ask an AI who you are.</h1>
+  <p id="how">It never heard of you. It answers all the same.</p>
+  <a class="go" href="lesson-2.html">Ask it who you are</a>
+</section>
+<noscript><p>This page needs JavaScript to draw the life.</p></noscript>
+</main>
+<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+<script src="mind.js"></script>
+<script src="life-mind.js"></script>
+<script src="life-light.js"></script>
+<script src="life.js"></script>
+</body>
+</html>

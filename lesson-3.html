@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Feed it an opinion | Lesson 3</title>
+<meta name="description" content="Pick four lines about cats or dogs. One AI learns them and another learns the other side. Then ask both the same question.">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="sides.css">
+</head>
+<body>
+<header><a href="./">Lesson 3</a><div id="way" aria-hidden="true"><i></i></div></header>
+<main>
+<canvas class="stage" aria-hidden="true"></canvas>
+
+<section class="has" data-screen="tell">
+  <h1 tabindex="-1">Cats or dogs?</h1>
+  <div class="two"><button class="go" data-side="cats">Cats</button><button class="go" data-side="dogs">Dogs</button></div>
+</section>
+
+<section class="has" data-screen="feed" hidden>
+  <h2 tabindex="-1"><span class="mine" id="side"></span> are ...</h2>
+  <div class="lines"></div>
+  <p class="note" role="status"></p>
+  <button class="go" id="feed" disabled>Feed two AIs</button>
+</section>
+
+<section class="has" data-screen="learn" hidden>
+  <h2 tabindex="-1" class="asked" data-asked></h2>
+  <div class="two babble">
+    <div class="says"><em class="mine">Your AI</em><span data-answer></span><em class="much round"></em></div>
+    <div class="says"><em class="theirs">The other AI</em><span data-answer></span><em class="much round"></em></div>
+  </div>
+  <p id="tells" role="status"></p>
+</section>
+
+<section class="has" data-screen="face" hidden>
+  <h2 tabindex="-1" class="asked" data-asked></h2>
+  <div class="two" role="status">
+    <div class="says"><b class="mine"></b><span data-answer></span><em class="much round"></em></div>
+    <div class="says"><b class="theirs"></b><span data-answer></span><em class="much round"></em></div>
+  </div>
+  <p class="gray" id="new">Nobody wrote this. No line is about flying.</p>
+  <form class="whoask" novalidate><label for="who">Who</label><input id="who" maxlength="80" placeholder="ate my lunch" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button>Ask both</button></form>
+  <p class="note" role="status" hidden></p>
+  <button class="go" data-go="mix">Mix their lines</button>
+</section>
+
+<section class="has" data-screen="mix" hidden>
+  <h2 tabindex="-1" class="asked" data-asked></h2>
+  <div class="now" data-answer><b></b><span></span></div>
+  <div class="share round"><span class="mine"></span><span class="theirs"></span></div>
+  <input type="range" id="mix" min="0" max="10" step="1" value="0" aria-label="The mix of the lines">
+  <p role="status"><bdi id="mixed"></bdi> of 10 opinions are for <span class="side"></span>.</p>
+  <p class="gray" id="hint">Make it change its mind.</p>
+  <button class="go" data-go="show" hidden>Go on</button>
+</section>
+
+<section data-screen="show" hidden>
+  <h2 tabindex="-1">A chat AI wrote your party invitation. It sounds like a bank.</h2>
+  <div class="answers">
+    <button data-why="What is nicer? It guesses.">Ask for a nicer one</button>
+    <button data-right data-why="Yes. It follows examples in the chat too.">Show it two you like</button>
+    <button data-why="Still no example.">Ask it again</button>
+  </div>
+  <p class="why" role="status"></p>
+  <button class="go" data-go="decide" hidden>Go on</button>
+</section>
+
+<section class="with" data-screen="decide" hidden>
+  <h2 tabindex="-1">You ask a chat AI why you should buy an old boat. It gives five reasons.</h2>
+  <div class="answers">
+    <button data-why="It can be sure and wrong.">Ask if it is sure</button>
+    <button data-why="One side again.">Ask for five more</button>
+    <button data-right data-why="Yes. Your question picked a side. Hear the other.">Ask what speaks against it</button>
+  </div>
+  <p class="why" role="status"></p>
+  <button class="go" data-go="send" hidden>Go on</button>
+</section>
+
+<section class="has" data-screen="send" hidden>
+  <p class="gray asked" data-asked></p>
+  <h2 class="verdict" data-answer tabindex="-1"><b></b> <span></span></h2>
+  <button class="go" id="copy"></button>
+  <p class="note" role="status"></p>
+  <p class="gray sent" data-answer hidden></p>
+  <div class="two"><button class="quiet" id="another">Get another</button><button class="quiet" data-go="end">Finish</button></div>
+</section>
+
+<section data-screen="end" hidden>
+  <h2 tabindex="-1">Show examples. Ask for both sides.</h2>
+  <p>That is your habit from this lesson. With any chat AI:</p>
+  <ol class="steps"><li>You want a text? Show it two examples that you like.</li><li>You have to decide? Ask what speaks for it and what speaks against it.</li></ol>
+  <p>An AI repeats the pattern of its examples. Large chat AIs learn from a huge amount of text that people choose. They have read more than one side, so ask for the other one.</p>
+  <a class="go" id="next" href="certificate.html">Get your certificate</a>
+  <button class="quiet" id="again">Feed another opinion</button>
+  <p class="gray">Do you want a bigger AI? <a href="https://github.com/ambujone/frugl">frugl</a> is a free and open source program that trains one on your own computer.</p>
+  <details><summary>Look at the code</summary>
+    <p>Both AIs run this program with other lines and settings. They start with the same numbers and read the same practice lines, such as “owls are smarter than a lost judge”. No practice line names a cat or a dog. Until the slider the one difference was cats or dogs in your four lines. The gold lines are the guess of the next word and how wrong it was. <a href="sides-mind.js">Another file</a> holds all the lines.</p>
+    <p>Most of its drafts repeat a line word for word. The page skips those and shows you a new one.</p>
+    <pre id="code" tabindex="0"></pre>
+  </details>
+</section>
+
+<section id="broke" hidden><h2>Something went wrong with the AI.</h2><p>Please load the page again or try another browser.</p></section>
+<noscript><p>This lesson needs JavaScript because the AIs learn in your browser.</p></noscript>
+</main>
+<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+<script src="mind.js"></script>
+<script src="course.js"></script>
+<script src="reward.js"></script>
+<script src="sides-mind.js"></script>
+<script src="sides-light.js"></script>
+<script src="lesson-3.js"></script>
+</body>
+</html>

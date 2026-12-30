@@ -1,0 +1,23 @@
+/* Lesson 3: a cat and a dog of light stand above the words. Gold is what the reader fed and blue is the opposite. */
+main { margin: 0 -24px; padding: 0 24px; }
+.stage { display: block; width: calc(100% + 48px); margin: 0 -24px; height: clamp(200px, 36svh, 380px); -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+.stage.mid { height: clamp(180px, 30svh, 260px); } .stage.low { height: clamp(150px, 25svh, 220px); }
+main:has(.stage:not([hidden])) section { padding-top: 0; gap: 16px; } .has { text-align: center; }
+.has h1 { font-size: clamp(40px, 12vw, 64px); } .has h2 { font-size: clamp(24px, 7vw, 36px); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two > * { min-width: 0; }
+.mine { color: var(--gold); } .theirs { color: var(--blue); }
+.lines { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lines button { min-height: 54px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--white); font-size: 16px; line-height: 20px; cursor: pointer; } .lines button:hover { border-color: var(--gray); } .lines [aria-pressed=true] { border-color: var(--gold); color: var(--gold); }
+.go:disabled { opacity: 0.35; cursor: default; }
+.says { display: grid; align-content: start; gap: 6px; } .says b { font: 500 clamp(26px, 8vw, 40px)/1.1 var(--serif); } .says span { font: 500 20px/26px var(--serif); min-height: 78px; overflow-wrap: anywhere; } .says em { font-style: normal; font-size: 16px; line-height: 22px; color: var(--gray); font-variant-numeric: tabular-nums; }
+main:has(.stage:not([hidden])) [data-screen=send] { gap: 11px; }
+[data-screen=send] .two .quiet { min-height: 56px; }
+.babble span { color: var(--gray); }
+.whoask { display: flex; align-items: center; gap: 8px; font: 500 22px/30px var(--serif); } .whoask input { flex: 1; min-width: 0; height: 48px; padding: 0 2px; border: 0; border-bottom: 2px solid var(--gray); border-radius: 0; background: none; color: var(--gold); font: inherit; outline: none; } .whoask input:focus { border-color: var(--gold); } .whoask input::placeholder { color: #7d838e; opacity: 1; } .whoask button { min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--white); font: 400 17px/24px system-ui, sans-serif; cursor: pointer; }
+.now { display: grid; gap: 4px; min-height: 92px; } .now b { font: 500 clamp(30px, 9vw, 44px)/1.1 var(--serif); } .now span { font: 500 20px/26px var(--serif); }
+.share { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+#mix { background: none; } #mix::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--blue)); } #mix::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--blue)); } #mix::-webkit-slider-thumb { background: var(--white); margin-top: -13px; } #mix::-moz-range-thumb { background: var(--white); }
+.has .verdict { font: 500 clamp(24px, 7vw, 36px)/1.2 var(--serif); text-wrap: balance; } .has .verdict b { font-weight: 500; color: var(--gold); }
+@media (max-height: 700px) { .stage { height: 190px; } }
+.with h2 { font-size: clamp(24px, 7vw, 36px); } .with .answers { gap: 10px; } .with .answers button { min-height: 52px; padding: 10px 18px; } .with .why { min-height: 56px; }
+.sent { overflow-wrap: anywhere; font-size: 14px; line-height: 20px; }

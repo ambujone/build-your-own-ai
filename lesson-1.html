@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which dinosaur are you? | Lesson 1</title>
+<meta name="description" content="Type your name. An AI learns in your browser and invents a dinosaur for you. No account and no code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ambujone.github.io/build-your-own-ai/lesson-1.html">
+<meta property="og:title" content="Which dinosaur are you?">
+<meta property="og:description" content="Type your name. An AI learns in your browser and invents a dinosaur for you.">
+<meta property="og:image" content="https://ambujone.github.io/build-your-own-ai/dino.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Three dinosaurs made of points of light">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="dino.css">
+<link rel="stylesheet" href="reward.css">
+</head>
+<body>
+<header><a href="./">Lesson 1</a><div id="way" aria-hidden="true"><i></i></div></header>
+<main>
+<canvas class="stage" aria-hidden="true"></canvas>
+
+<section class="has" data-screen="tell">
+  <p class="made-up"><b class="species"></b><span class="gray">An AI made this name up.</span></p>
+  <h1 tabindex="-1">Which dinosaur are you?</h1>
+  <form class="has" id="tell" novalidate>
+    <input class="who" id="name" maxlength="60" aria-label="Your name" placeholder="Your name" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    <button class="go">Wake my AI</button>
+    <p class="note" role="status">It learns here. Your name stays in this browser until you send it to somebody.</p>
+  </form>
+</section>
+
+<section class="has" data-screen="learn" hidden>
+  <p class="species big" tabindex="-1"></p>
+  <p id="says" role="status"></p>
+  <p class="gray round"></p>
+</section>
+
+<section class="has" data-screen="born" hidden>
+  <p class="gray">You are</p>
+  <h2 class="species big" tabindex="-1"></h2>
+  <p id="new"></p>
+  <p class="gray shape"></p>
+  <button class="go" data-go="pick">See how it did that</button>
+  <button class="quiet" id="another">Invent another</button>
+</section>
+
+<section class="has" data-screen="pick" hidden>
+  <h2 class="species" tabindex="-1"></h2>
+  <p id="hint" role="status"></p>
+  <div class="letters pick"></div>
+  <button class="go" id="picked" hidden>Go on</button>
+  <button class="quiet" id="retry" hidden>Try again</button>
+</section>
+
+<section data-screen="check" hidden>
+  <h2 tabindex="-1">Where did the AI get your dinosaur?</h2>
+  <div class="answers">
+    <button data-why="It is not in the list. The page checked.">It found it in its list</button>
+    <button data-right data-why="Yes. It never checked if the dinosaur is real. Large chat AIs write like this too, with pieces of words.">It guessed letter after letter</button>
+    <button data-why="Nothing was looked up. It learned here in this tab.">It searched the internet</button>
+  </div>
+  <p class="why" role="status"></p>
+  <button class="go" data-go="use" hidden>Go on</button>
+</section>
+
+<section data-screen="use" hidden>
+  <h2 tabindex="-1">A chat AI names the perfect book. What shows that it is real?</h2>
+  <div class="answers">
+    <button data-why="It can make these up too. Details are no proof.">It knows the writer and the year</button>
+    <button data-why="It answers with more likely words. That is no check.">It says yes when you ask again</button>
+    <button data-right data-why="Yes. Tomorrow, do the same with names, prices and quotes. Look them up yourself.">A library has it</button>
+  </div>
+  <p class="why" role="status"></p>
+  <button class="go" data-go="send" hidden>Go on</button>
+</section>
+
+<section class="has" data-screen="send" hidden>
+  <h2 class="species big" tabindex="-1"></h2>
+  <form class="has" id="friend" novalidate>
+    <input class="who" id="whose" maxlength="60" aria-label="Name of a friend" placeholder="Name of a friend" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    <button class="go plain">Invent their dinosaur</button>
+  </form>
+  <button class="go" id="copy">Send yours</button>
+  <p class="note" role="status"></p>
+  <button class="quiet" data-go="end">Finish</button>
+</section>
+
+<section data-screen="end" hidden>
+  <h2 tabindex="-1">Sounds right? Look it up.</h2>
+  <p>That is your habit from this lesson. <span class="mine"></span> sounds right and the AI made it up. A chat AI can make up a book, a price or a quote in the same way. When it names a source, open it.</p>
+  <a class="go" id="next" href="lesson-2.html">Next: ask an AI who you are</a>
+  <a class="quiet" href="game.html">Play: real or AI?</a>
+  <a class="quiet" href="museum.html">See your collection</a>
+  <button class="quiet" id="again">Find another dinosaur</button>
+  <p class="gray shape"></p>
+  <details><summary>More about this AI</summary>
+    <p>It guessed the next letter, saw the right one and changed a little. Large chat AIs learn like this from a huge amount of text. Then people train them further to be helpful.</p>
+    <p>This program is the whole AI that you trained. The gold lines are the lesson: the scores for the next letter, the small change and how wrong the guess was. The names come from the <a href="https://paleobiodb.org/">Paleobiology Database</a>. The page skips names that are in the list and shows those with a common ending before the others. It draws the creature from the ending.</p>
+    <p>Do you want a bigger AI? <a href="https://github.com/ambujone/frugl">frugl</a> is a free and open source program that trains one on your own computer.</p>
+    <pre id="code" tabindex="0"></pre>
+  </details>
+</section>
+
+<section id="broke" hidden><h2>Something went wrong with the AI.</h2><p>Please load the page again or try another browser.</p></section>
+<noscript><p>This lesson needs JavaScript because the AI learns in your browser.</p></noscript>
+</main>
+<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+<script src="mind.js"></script>
+<script src="course.js"></script>
+<script src="dino-mind.js"></script>
+<script src="dino-light.js"></script>
+<script src="reward.js"></script>
+<script src="lesson-1.js"></script>
+</body>
+</html>

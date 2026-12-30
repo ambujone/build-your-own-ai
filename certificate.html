@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Your certificate</title>
+<meta name="description" content="Show that you know when to trust an AI and when to check it.">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="dino.css">
+<link rel="stylesheet" href="reward.css">
+</head>
+<body>
+<header><a href="./">Build your own AI</a><a href="museum.html" id="mine">Your collection</a></header>
+<main>
+<section data-screen="locked" hidden>
+  <h1 tabindex="-1">Finish the three lessons.</h1>
+  <p id="lock">Then nine situations decide your grade. It goes on a certificate with your name and your creature.</p>
+  <a class="go" id="where" href="lesson-1.html">Go on with the lessons</a>
+</section>
+<section data-screen="test" hidden>
+  <p class="gray" id="number"></p>
+  <h2 tabindex="-1" id="case"></h2>
+  <div class="answers"></div>
+  <p class="why" role="status"></p>
+  <button class="go" id="next" hidden>Go on</button>
+</section>
+<section data-screen="again" hidden>
+  <h2 tabindex="-1" id="so"></h2>
+  <p>You need 6 of 9. The next test mixes in other situations.</p>
+  <button class="go" id="retry">Try again</button>
+</section>
+<section class="has" data-screen="name" hidden>
+  <p class="gray">Your grade</p>
+  <h2 class="grade" id="got" tabindex="-1"></h2>
+  <p id="how"></p>
+  <button class="go" id="look" hidden>See your certificate</button>
+  <form class="has" id="sign" novalidate><input class="who" maxlength="40" aria-label="Your name" placeholder="Your name" autocomplete="name"><button class="go">Make my certificate</button><p class="note" role="status"></p></form>
+</section>
+<section data-screen="done" hidden>
+  <canvas id="paper" width="1600" height="1130" role="img"></canvas>
+  <button class="go" id="show">Share it</button>
+  <a class="go second" id="save" download="certificate.png">Save the picture</a>
+  <p class="note" role="status"></p>
+  <button class="quiet" id="better">Go for a better grade</button>
+  <button class="quiet" id="rename">Change the name</button>
+</section>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<footer>Built with <a href="https://github.com/ambujone/frugl">frugl</a></footer>
+<script src="dino-light.js"></script>
+<script src="reward.js"></script>
+<script src="cases.js"></script>
+<script src="certificate.js"></script>
+</body>
+</html>
